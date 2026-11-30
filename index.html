@@ -727,20 +727,20 @@ textarea {
 /* ==========================================================================
        PRINT STYLESHEET (CETAKAN REKOD RASMI)
        ========================================================================== */
-    
+
 /* =====================================================
    PRINT STYLESHEET - LAPORAN PDF RASMI
    ===================================================== */
 
 @media print {
 
-  /* Tetapan kertas A4 */
+/* Tetapan kertas A4 */
   @page {
     size: A4;
     margin: 12mm;
   }
 
-  html,
+html,
   body {
     width: 100% !important;
     height: auto !important;
@@ -748,65 +748,65 @@ textarea {
     background: #FFFFFF !important;
   }
 
-  /* Sembunyikan keseluruhan aplikasi */
+/* Sembunyikan keseluruhan aplikasi */
   body > * {
     display: none !important;
   }
 
-  /* Paparkan kawasan laporan sahaja */
+/* Paparkan kawasan laporan sahaja */
   body > #printArea {
     display: block !important;
     position: static !important;
 
-    width: 100% !important;
+width: 100% !important;
     height: auto !important;
 
-    margin: 0 !important;
+margin: 0 !important;
     padding: 0 !important;
 
-    background: #FFFFFF !important;
+background: #FFFFFF !important;
     color: #000000 !important;
 
-    font-family: Arial, sans-serif !important;
+font-family: Arial, sans-serif !important;
     font-size: 10pt !important;
 
-    white-space: normal !important;
+white-space: normal !important;
     overflow: visible !important;
   }
 
-  /* Pastikan kandungan laporan kelihatan */
+/* Pastikan kandungan laporan kelihatan */
   #printArea,
   #printArea * {
     visibility: visible !important;
   }
 
-  /* Tetapan jadual laporan */
+/* Tetapan jadual laporan */
   #printArea table {
     display: table !important;
     width: 100% !important;
     border-collapse: collapse !important;
   }
 
-  #printArea thead {
+#printArea thead {
     display: table-header-group !important;
   }
 
-  #printArea tbody {
+#printArea tbody {
     display: table-row-group !important;
   }
 
-  #printArea tr {
+#printArea tr {
     display: table-row !important;
   }
 
-  #printArea th,
+#printArea th,
   #printArea td {
     display: table-cell !important;
     border: 1px solid #CBD5E1 !important;
     padding: 8px !important;
   }
 
-  /* Elakkan bahagian laporan terputus */
+/* Elakkan bahagian laporan terputus */
   #printArea h2,
   #printArea h3,
   #printArea table,
@@ -897,97 +897,80 @@ textarea {
         </div>
       </div>
 
-
 <!-- ==================================================
      STATISTIK ZON & ANALISIS KES AMBULANS
      ================================================== -->
 
 <div class="card">
 
-  <div class="card-header">
+<div class="card-header">
 
-    <h2 class="card-title">
+<h2 class="card-title">
       STATISTIK ZON & ANALISIS KES
     </h2>
 
-    <span class="badge" id="zoneStatsMonth">
+<span class="badge" id="zoneStatsMonth">
       Bulan Semasa
     </span>
 
+</div>
+
+<div class="stats-grid">
+
+<!-- RED ZONE -->
+  <div class="stat-box"
+    style="background-color:#FCE7E7; border-color:#E8BABA;">
+    <div class="stat-number"
+      id="statRedZone" style="color:#A73535;">0</div>
+    <div class="stat-label">RED ZONE</div>
   </div>
 
-  <div class="stats-grid">
-
-    <!-- RED ZONE -->
-    <div class="stat-box"
-      style="background-color:#FCE7E7; border-color:#E8BABA;">
-
-      <div class="stat-number"
-        id="statRedZone"
-        style="color:#A73535;">
-        0
-      </div>
-
-      <div class="stat-label">
-        RED ZONE
-      </div>
-
-    </div>
-
-
-    <!-- YELLOW ZONE -->
-    <div class="stat-box"
-      style="background-color:#FFF1D6; border-color:#E8D09A;">
-
-      <div class="stat-number"
-        id="statYellowZone"
-        style="color:#98640B;">
-        0
-      </div>
-
-      <div class="stat-label">
-        YELLOW ZONE
-      </div>
-
-    </div>
-
-
-    <!-- GREEN ZONE -->
-    <div class="stat-box"
-      style="background-color:#E0F1E5; border-color:#B7D8C0;">
-
-      <div class="stat-number"
-        id="statGreenZone"
-        style="color:#287348;">
-        0
-      </div>
-
-      <div class="stat-label">
-        GREEN ZONE
-      </div>
-
-    </div>
-
-
-    <!-- STANDDOWN -->
-    <div class="stat-box"
-      style="background-color:#E8EAF0; border-color:#C8CDD8;">
-
-      <div class="stat-number"
-        id="statStanddown"
-        style="color:#475569;">
-        0
-      </div>
-
-      <div class="stat-label">
-        STANDDOWN
-      </div>
-
-    </div>
-
+<!-- YELLOW ZONE -->
+  <div class="stat-box"
+    style="background-color:#FFF1D6; border-color:#E8D09A;">
+    <div class="stat-number"
+      id="statYellowZone" style="color:#98640B;">0</div>
+    <div class="stat-label">YELLOW ZONE</div>
   </div>
 
-  <!-- JUMLAH KESELURUHAN -->
+<!-- GREEN ZONE -->
+  <div class="stat-box"
+    style="background-color:#E0F1E5; border-color:#B7D8C0;">
+    <div class="stat-number"
+      id="statGreenZone" style="color:#287348;">0</div>
+    <div class="stat-label">GREEN ZONE</div>
+  </div>
+
+<!-- STANDDOWN -->
+  <div class="stat-box"
+    style="background-color:#E8EAF0; border-color:#C8CDD8;">
+    <div class="stat-number"
+      id="statStanddown" style="color:#475569;">0</div>
+    <div class="stat-label">STANDDOWN</div>
+  </div>
+
+<!-- ASTHMA BAY -->
+  <div class="stat-box"
+    style="background-color:#EEE8FA; border-color:#D1C4E9;">
+    <div class="stat-number"
+      id="statAsthmaBay" style="color:#7353A6;">0</div>
+    <div class="stat-label">ASTHMA BAY</div>
+  </div>
+
+<!-- ORTHO BAY -->
+  <div class="stat-box"
+    style="background-color:#DDF3F0; border-color:#A9DCD5;">
+    <div class="stat-number"
+      id="statOrthoBay" style="color:#287D73;">0</div>
+    <div class="stat-label">ORTHO BAY</div>
+  </div>
+
+</div>
+    </div>
+
+</div>
+
+<!-- JUMLAH KESELURUHAN -->
   <div style="
     background-color:var(--pastel-blue);
     border:1px solid var(--pastel-blue-border);
@@ -997,18 +980,18 @@ textarea {
     margin-top:12px;
   ">
 
-    <div class="stat-label">
-      JUMLAH KESELURUHAN 4 KATEGORI
-    </div>
+<div class="stat-label">
+      JUMLAH KESELURUHAN 6 KATEGORI   
+ </div>
 
-    <div class="stat-number"
+<div class="stat-number"
       id="statZoneTotal">
       0
     </div>
 
-  </div>
+</div>
 
-  <p style="
+<p style="
     font-size:0.78rem;
     color:var(--text-muted);
     margin-top:10px;
@@ -1021,72 +1004,68 @@ textarea {
 
 <!-- TAMAT STATISTIK ZON -->
 
-
 <!-- ==================================================
      ANALISIS GRAF ZON AMBULANS
      ================================================== -->
 
 <div class="card">
 
-  <div class="card-header">
+<div class="card-header">
 
-    <h2 class="card-title">
+<h2 class="card-title">
       GRAF & ANALISIS OPERASI
     </h2>
 
-  </div>
+</div>
 
-  <!-- PILIH BULAN ANALISIS -->
+<!-- PILIH BULAN ANALISIS -->
   <div class="form-group" style="margin-bottom:18px;">
 
-    <label for="dashboardStatsMonth">
+<label for="dashboardStatsMonth">
       PILIH BULAN ANALISIS:
     </label>
 
-    <select
+<select
       id="dashboardStatsMonth"
       onchange="updateDashboard()">
     </select>
 
-    <small style="color:var(--text-muted);">
+<small style="color:var(--text-muted);">
       Pilih bulan untuk melihat statistik dan graf.
     </small>
 
-  </div>
+</div>
 
-
-  <!-- GRAF PERBANDINGAN -->
+<!-- GRAF PERBANDINGAN -->
   <div style="margin-bottom:24px;">
 
-    <h3 style="font-size:0.95rem;margin-bottom:12px;">
+<h3 style="font-size:0.95rem;margin-bottom:12px;">
       1. GRAF PERBANDINGAN ZON
     </h3>
 
-    <div id="chartZoneComparison"></div>
+<div id="chartZoneComparison"></div>
 
-  </div>
+</div>
 
-
-  <!-- GRAF PERATUSAN -->
+<!-- GRAF PERATUSAN -->
   <div style="margin-bottom:24px;">
 
-    <h3 style="font-size:0.95rem;margin-bottom:12px;">
+<h3 style="font-size:0.95rem;margin-bottom:12px;">
       2. PERATUSAN MENGIKUT ZON
     </h3>
 
-    <div id="chartZonePercentage"></div>
+<div id="chartZonePercentage"></div>
 
-  </div>
+</div>
 
-
-  <!-- GRAF TREND BULANAN -->
+<!-- GRAF TREND BULANAN -->
   <div>
 
-    <h3 style="font-size:0.95rem;margin-bottom:12px;">
+<h3 style="font-size:0.95rem;margin-bottom:12px;">
       3. TREND OPERASI BULANAN
     </h3>
 
-    <p style="
+<p style="
       font-size:0.8rem;
       color:var(--text-muted);
       margin-bottom:12px;
@@ -1094,12 +1073,10 @@ textarea {
       Perbandingan jumlah kes bagi enam bulan terkini.
     </p>
 
-    
 <div id="chartMonthlyTrend"></div>
 
-  </div>
+</div>
 
-  
 <!-- ==================================================
      PENGURUSAN EKSPORT LAPORAN BULANAN & TAHUNAN
      ================================================== -->
@@ -1110,57 +1087,58 @@ textarea {
   padding-top:18px;
 ">
 
-  <h3 style="margin-bottom:12px;font-size:1rem;">
+<h3 style="margin-bottom:12px;font-size:1rem;">
     EKSPORT LAPORAN STATISTIK
   </h3>
 
-  <!-- LAPORAN BULANAN -->
+<!-- LAPORAN BULANAN -->
   <div class="form-group" style="margin-bottom:16px;">
 
-    <label for="dashboardStatsMonth">
+<label for="dashboardStatsMonth">
       LAPORAN BULANAN:
     </label>
 
-    <button
+<button
       type="button"
       class="btn btn-primary btn-block"
       onclick="printMonthlyZoneReport()">
 
-      JANA LAPORAN BULANAN (PDF)
+JANA LAPORAN BULANAN (PDF)
 
-    </button>
+</button>
 
-  </div>
+</div>
 
-  <!-- LAPORAN TAHUNAN -->
+<!-- LAPORAN TAHUNAN -->
   <div class="form-group">
 
-    <label for="dashboardStatsYear">
+<label for="dashboardStatsYear">
       PILIH TAHUN LAPORAN:
     </label>
 
-    <select id="dashboardStatsYear">
+<select id="dashboardStatsYear">
     </select>
 
-    <button
+<button
       type="button"
       class="btn btn-sage btn-block"
       onclick="printAnnualZoneReport()">
 
-      JANA LAPORAN TAHUNAN (PDF)
+JANA LAPORAN TAHUNAN (PDF)
 
-    </button>
+</button>
 
-  </div>
+</div>
 
-  <p style="
+<p style="
     font-size:0.78rem;
     color:var(--text-muted);
     text-align:center;
     margin-top:10px;
   ">
     Semua laporan mengandungi statistik RED ZONE,
-    YELLOW ZONE, GREEN ZONE dan STANDDOWN sahaja.
+YELLOW ZONE, GREEN ZONE, STANDDOWN,
+ASTHMA BAY dan ORTHO BAY.
   </p>
 
 </div>
@@ -1443,7 +1421,6 @@ textarea {
     </h2>
   </div>
 
-
 <div class="pe-grid">
 
 <!-- GENERAL CONDITION - KOTAK BAHARU -->
@@ -1462,7 +1439,6 @@ textarea {
   <label for="peHead">Head -</label>
   <textarea id="peHead"></textarea>
 </div>
-
 
 <div class="pe-item form-group">
       <label for="peNeck">Neck -</label>
@@ -1529,21 +1505,21 @@ textarea {
             </div>
             <div class="form-group">
               <label for="zone">ZONE -</label>
-              
+
 <select id="zone">
   <option value="">-- Pilih Zon --</option>
 
-  <option value="RED ZONE">RED ZONE</option>
+<option value="RED ZONE">RED ZONE</option>
 
-  <option value="YELLOW ZONE">YELLOW ZONE</option>
+<option value="YELLOW ZONE">YELLOW ZONE</option>
 
-  <option value="GREEN ZONE">GREEN ZONE</option>
+<option value="GREEN ZONE">GREEN ZONE</option>
 
-  <option value="STANDDOWN">STANDDOWN</option>
+<option value="STANDDOWN">STANDDOWN</option>
 
-  <option value="ASTHMA BAY">ASTHMA BAY</option>
+<option value="ASTHMA BAY">ASTHMA BAY</option>
 
-  <option value="ORTHO BAY">ORTHO BAY</option>
+<option value="ORTHO BAY">ORTHO BAY</option>
 </select>         
    </div>
           </div>
@@ -1570,18 +1546,17 @@ textarea {
           <span class="badge" id="totalSavedBadge">0 Rekod</span>
         </div>
 
-
 <!-- PILIH BULAN REKOD -->
 <div class="form-group" style="margin-bottom: 16px;">
 
-  <label for="monthFilter">
+<label for="monthFilter">
     PILIH BULAN REKOD:
   </label>
 
-  <select id="monthFilter" onchange="renderRecordsList()">
+<select id="monthFilter" onchange="renderRecordsList()">
   </select>
 
-  <small style="color: var(--text-muted);">
+<small style="color: var(--text-muted);">
     Pilih bulan untuk melihat semua sejarah kes ambulans.
   </small>
 
@@ -1590,12 +1565,12 @@ textarea {
 <!-- CARIAN REKOD -->
 <div class="search-box">
 
-  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
     <circle cx="11" cy="11" r="8"></circle>
     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
   </svg>
 
-  <input
+<input
     type="text"
     id="searchInput"
     placeholder="Cari CALL CARD NO atau TARIKH (YYYY-MM-DD)..."
@@ -1603,7 +1578,6 @@ textarea {
   >
 
 </div>
-
 
 <div id="recordsListContainer"></div>
       </div>
@@ -2875,11 +2849,15 @@ const currentMonth =
 
   const redCount = countZone('RED ZONE');
 
-  const yellowCount = countZone('YELLOW ZONE');
+const yellowCount = countZone('YELLOW ZONE');
 
-  const greenCount = countZone('GREEN ZONE');
+const greenCount = countZone('GREEN ZONE');
 
-  const standdownCount = countZone('STANDDOWN');
+const standdownCount = countZone('STANDDOWN');
+
+const asthmaBayCount = countZone('ASTHMA BAY');
+
+const orthoBayCount = countZone('ORTHO BAY');
 
 
   // ==========================================
@@ -2896,15 +2874,22 @@ const currentMonth =
     greenCount;
 
   document.getElementById('statStanddown').textContent =
-    standdownCount;
+  standdownCount;
 
+document.getElementById('statAsthmaBay').textContent =
+  asthmaBayCount;
+
+document.getElementById('statOrthoBay').textContent =
+  orthoBayCount;
 
   // Jumlah empat kategori
   const totalZone =
-    redCount +
-    yellowCount +
-    greenCount +
-    standdownCount;
+  redCount +
+  yellowCount +
+  greenCount +
+  standdownCount +
+  asthmaBayCount +
+  orthoBayCount;
 
   document.getElementById('statZoneTotal').textContent =
     totalZone;
@@ -2966,23 +2951,31 @@ function updateZoneAnalytics() {
   if (!selectedMonth) return;
 
   const zones = [
-    {
-      name: 'RED ZONE',
-      color: '#C94C4C'
-    },
-    {
-      name: 'YELLOW ZONE',
-      color: '#D9A02F'
-    },
-    {
-      name: 'GREEN ZONE',
-      color: '#4D9B70'
-    },
-    {
-      name: 'STANDDOWN',
-      color: '#64748B'
-    }
-  ];
+  {
+    name: 'RED ZONE',
+    color: '#C94C4C'
+  },
+  {
+    name: 'YELLOW ZONE',
+    color: '#D9A02F'
+  },
+  {
+    name: 'GREEN ZONE',
+    color: '#4D9B70'
+  },
+  {
+    name: 'STANDDOWN',
+    color: '#64748B'
+  },
+  {
+    name: 'ASTHMA BAY',
+    color: '#8B5CF6'
+  },
+  {
+    name: 'ORTHO BAY',
+    color: '#0F9D8A'
+  }
+];
 
 
   // ==========================================
@@ -3304,7 +3297,7 @@ function updateZoneAnalytics() {
 
 /* =====================================================
    JANA LAPORAN STATISTIK BULANAN PDF
-   EMPAT KATEGORI ZON SAHAJA
+   ENAM KATEGORI ZON SAHAJA
    ===================================================== */
 
 window.printMonthlyZoneReport = function () {
@@ -3338,23 +3331,13 @@ window.printMonthlyZoneReport = function () {
 
   // Empat kategori sahaja
   const zones = [
-    {
-      name: 'RED ZONE',
-      color: '#C94C4C'
-    },
-    {
-      name: 'YELLOW ZONE',
-      color: '#D9A02F'
-    },
-    {
-      name: 'GREEN ZONE',
-      color: '#4D9B70'
-    },
-    {
-      name: 'STANDDOWN',
-      color: '#64748B'
-    }
-  ];
+  { name: 'RED ZONE', color: '#C94C4C' },
+  { name: 'YELLOW ZONE', color: '#D9A02F' },
+  { name: 'GREEN ZONE', color: '#4D9B70' },
+  { name: 'STANDDOWN', color: '#64748B' },
+  { name: 'ASTHMA BAY', color: '#8B5CF6' },
+  { name: 'ORTHO BAY', color: '#0F9D8A' }
+];
 
   // Ambil rekod bulan dipilih
   const monthlyRecords = records.filter(record =>
@@ -3540,7 +3523,7 @@ window.printMonthlyZoneReport = function () {
       </h3>
 
       <p>
-        Jumlah keseluruhan rekod bagi empat kategori zon
+        Jumlah keseluruhan rekod bagi enam kategori zon
         untuk bulan ${monthLabel} ialah
         <strong>${total} kes</strong>.
       </p>
@@ -3586,7 +3569,7 @@ printArea.style.display = 'none';
 /* =====================================================
    LAPORAN STATISTIK TAHUNAN
    JANUARI HINGGA DISEMBER
-   EMPAT KATEGORI ZON SAHAJA
+   ENAM KATEGORI ZON SAHAJA
    ===================================================== */
 
 window.printAnnualZoneReport = function () {
@@ -3607,11 +3590,13 @@ window.printAnnualZoneReport = function () {
   const selectedYear = yearSelect.value;
 
   const zones = [
-    { name: 'RED ZONE', color: '#C94C4C' },
-    { name: 'YELLOW ZONE', color: '#D9A02F' },
-    { name: 'GREEN ZONE', color: '#4D9B70' },
-    { name: 'STANDDOWN', color: '#64748B' }
-  ];
+  { name: 'RED ZONE', color: '#C94C4C' },
+  { name: 'YELLOW ZONE', color: '#D9A02F' },
+  { name: 'GREEN ZONE', color: '#4D9B70' },
+  { name: 'STANDDOWN', color: '#64748B' },
+  { name: 'ASTHMA BAY', color: '#8B5CF6' },
+  { name: 'ORTHO BAY', color: '#0F9D8A' }
+];
 
   const monthNames = [
     'Januari',
@@ -3691,35 +3676,43 @@ window.printAnnualZoneReport = function () {
 
   const monthlyRows = monthlyResults.map(month => {
 
-    return `
-      <tr>
+  return `
+    <tr>
 
-        <td>${month.monthName}</td>
+      <td>${month.monthName}</td>
 
-        <td style="text-align:center;">
-          ${month.counts[0]}
-        </td>
+      <td style="text-align:center;">
+        ${month.counts[0]}
+      </td>
 
-        <td style="text-align:center;">
-          ${month.counts[1]}
-        </td>
+      <td style="text-align:center;">
+        ${month.counts[1]}
+      </td>
 
-        <td style="text-align:center;">
-          ${month.counts[2]}
-        </td>
+      <td style="text-align:center;">
+        ${month.counts[2]}
+      </td>
 
-        <td style="text-align:center;">
-          ${month.counts[3]}
-        </td>
+      <td style="text-align:center;">
+        ${month.counts[3]}
+      </td>
 
-        <td style="text-align:center;font-weight:bold;">
-          ${month.total}
-        </td>
+      <td style="text-align:center;">
+        ${month.counts[4]}
+      </td>
 
-      </tr>
-    `;
+      <td style="text-align:center;">
+        ${month.counts[5]}
+      </td>
 
-  }).join('');
+      <td style="text-align:center;font-weight:bold;">
+        ${month.total}
+      </td>
+
+    </tr>
+  `;
+
+}).join('');
 
 
   // ==========================================
@@ -3727,33 +3720,40 @@ window.printAnnualZoneReport = function () {
   // ==========================================
 
   const totalRow = `
-    <tr style="background:#E3EFF7;font-weight:bold;">
+  <tr style="background:#E3EFF7;font-weight:bold;">
 
-      <td>JUMLAH SETAHUN</td>
+    <td>JUMLAH SETAHUN</td>
 
-      <td style="text-align:center;">
-        ${annualTotals[0].count}
-      </td>
+    <td style="text-align:center;">
+      ${annualTotals[0].count}
+    </td>
 
-      <td style="text-align:center;">
-        ${annualTotals[1].count}
-      </td>
+    <td style="text-align:center;">
+      ${annualTotals[1].count}
+    </td>
 
-      <td style="text-align:center;">
-        ${annualTotals[2].count}
-      </td>
+    <td style="text-align:center;">
+      ${annualTotals[2].count}
+    </td>
 
-      <td style="text-align:center;">
-        ${annualTotals[3].count}
-      </td>
+    <td style="text-align:center;">
+      ${annualTotals[3].count}
+    </td>
 
-      <td style="text-align:center;">
-        ${grandTotal}
-      </td>
+    <td style="text-align:center;">
+      ${annualTotals[4].count}
+    </td>
 
-    </tr>
-  `;
+    <td style="text-align:center;">
+      ${annualTotals[5].count}
+    </td>
 
+    <td style="text-align:center;">
+      ${grandTotal}
+    </td>
+
+  </tr>
+`;
 
   // ==========================================
   // PERATUSAN TAHUNAN
@@ -3969,12 +3969,20 @@ window.printAnnualZoneReport = function () {
             </th>
 
             <th style="padding:6px;border:1px solid #CBD5E1;">
-              STANDDOWN
-            </th>
+  STANDDOWN
+</th>
 
-            <th style="padding:6px;border:1px solid #CBD5E1;">
-              JUMLAH
-            </th>
+<th style="padding:6px;border:1px solid #CBD5E1;">
+  ASTHMA BAY
+</th>
+
+<th style="padding:6px;border:1px solid #CBD5E1;">
+  ORTHO BAY
+</th>
+
+<th style="padding:6px;border:1px solid #CBD5E1;">
+  JUMLAH
+</th>
 
           </tr>
 
@@ -4003,7 +4011,7 @@ window.printAnnualZoneReport = function () {
       </h3>
 
       <p>
-        Jumlah keseluruhan rekod bagi empat kategori zon
+        Jumlah keseluruhan rekod bagi enam kategori zon
         sepanjang tahun ${selectedYear} ialah
         <strong>${grandTotal} kes</strong>.
       </p>
@@ -4174,3 +4182,4 @@ if ("serviceWorker" in navigator) {
 </script>
 </body>
 </html>
+
