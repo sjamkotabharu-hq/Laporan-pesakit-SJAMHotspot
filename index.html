@@ -1425,6 +1425,11 @@ ASTHMA BAY dan ORTHO BAY.
     </section>
 
 
+
+<!-- ======================================================================
+         PAPARAN 2: BORANG REKOD AMBULANS (ADD / EDIT RECORD)
+         ====================================================================== -->
+    <section id="viewForm" class="view-section">
 <!-- =========================================================
      MODUL KHAS 1: PENGURUSAN CALL CARD
      LOCALSTORAGE - FIREBASE TIDAK DIGUNAKAN
@@ -1458,33 +1463,24 @@ ASTHMA BAY dan ORTHO BAY.
       <div class="sjam-extra-grid">
 
         <div class="sjam-extra-field">
-          <label for="sjamCallLocation">KOD LOKASI</label>
-          <input type="text" id="sjamCallLocation"
-            placeholder="Masukkan kod lokasi">
-        </div>
+  <label for="sjamCallLocation">KOD LOKASI</label>
+  <input type="text"
+    id="sjamCallLocation"
+    value="13"
+    readonly
+    style="background:#E4EFE9; font-weight:700; color:#436B58;">
+</div>
 
         <div class="sjam-extra-field">
-          <label for="sjamCallYear">TAHUN</label>
-          <input type="number" id="sjamCallYear"
-            placeholder="Contoh: 2026">
-        </div>
-
-        <div class="sjam-extra-field">
-          <label for="sjamCallMonth">BULAN</label>
-          <input type="number" id="sjamCallMonth"
-            min="1" max="12" placeholder="1 - 12">
-        </div>
-
-        <div class="sjam-extra-field">
-          <label for="sjamCallDay">HARI</label>
-          <input type="number" id="sjamCallDay"
-            min="1" max="31" placeholder="1 - 31">
-        </div>
+  <label for="sjamCallDate">TARIKH</label>
+  <input type="date"
+    id="sjamCallDate">
+</div>
 
         <div class="sjam-extra-field">
           <label for="sjamCallBil">BIL.</label>
           <input type="number" id="sjamCallBil"
-            min="1" placeholder="Bilangan">
+            min="1" placeholder="Bilangan Kes Harini">
         </div>
 
         <div class="sjam-extra-field">
@@ -1803,10 +1799,6 @@ ASTHMA BAY dan ORTHO BAY.
 <!-- TAMAT MODUL CALL CARD & ODOMETER -->
 
 
-<!-- ======================================================================
-         PAPARAN 2: BORANG REKOD AMBULANS (ADD / EDIT RECORD)
-         ====================================================================== -->
-    <section id="viewForm" class="view-section">
       <form id="ambulanceForm" onsubmit="saveRecord(event)">
         <input type="hidden" id="editRecordId" value="">
 
@@ -4899,34 +4891,33 @@ if (document.readyState === 'loading') {
 
   window.sjamResetCallCard = function () {
 
-    document.getElementById('sjamCallEditId').value = '';
+  document.getElementById('sjamCallEditId').value = '';
 
-    [
-      'sjamCallLocation',
-      'sjamCallCardNo',
-      'sjamCallVehicle',
-      'sjamCallBil'
-    ].forEach(id => {
-      document.getElementById(id).value = '';
-    });
+  [
+  'sjamCallCardNo',
+  'sjamCallVehicle',
+  'sjamCallBil'
+].forEach(id => {
+  document.getElementById(id).value = '';
+});
 
-    const today = new Date();
+// KOD LOKASI RASMI KEKAL 13
+document.getElementById('sjamCallLocation').value = '13';
 
-    document.getElementById('sjamCallYear').value =
-      today.getFullYear();
+  const today = new Date();
 
-    document.getElementById('sjamCallMonth').value =
-      today.getMonth() + 1;
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, '0');
+  const dd = String(today.getDate()).padStart(2, '0');
 
-    document.getElementById('sjamCallDay').value =
-      today.getDate();
+  document.getElementById('sjamCallDate').value =
+    `${yyyy}-${mm}-${dd}`;
 
-    document.querySelectorAll(
-      'input[name="sjamCallTeamType"]'
-    ).forEach(input => input.checked = false);
+  document.querySelectorAll(
+    'input[name="sjamCallTeamType"]'
+  ).forEach(input => input.checked = false);
 
-  };
-
+};
   /* ==========================================================
      3. CALL CARD - SIMPAN
      ========================================================== */
@@ -4944,14 +4935,15 @@ if (document.readyState === 'loading') {
       return;
     }
 
-    const year =
-      document.getElementById('sjamCallYear').value;
+    const callDate =
+  document.getElementById('sjamCallDate').value;
 
-    const month =
-      document.getElementById('sjamCallMonth').value;
+if (!callDate) {
+  sjamNotify('Sila pilih tarikh Call Card.');
+  return;
+}
 
-    const day =
-      document.getElementById('sjamCallDay').value;
+const [year, month, day] = callDate.split('-');
 
     const location =
       document.getElementById('sjamCallLocation').value.trim();
@@ -4968,15 +4960,7 @@ if (document.readyState === 'loading') {
         'input[name="sjamCallTeamType"]:checked'
       )?.value || '';
 
-    if (month && (Number(month) < 1 || Number(month) > 12)) {
-      sjamNotify('Bulan mestilah antara 1 hingga 12.');
-      return;
-    }
-
-    if (day && (Number(day) < 1 || Number(day) > 31)) {
-      sjamNotify('Hari mestilah antara 1 hingga 31.');
-      return;
-    }
+    
 
     const record = {
       id: editId || sjamCreateId('CALL'),
@@ -5166,17 +5150,10 @@ if (document.readyState === 'loading') {
 
     document.getElementById('sjamCallEditId').value = record.id;
 
-    document.getElementById('sjamCallLocation').value =
-      record.location || '';
+    document.getElementById('sjamCallLocation').value = '13';
 
-    document.getElementById('sjamCallYear').value =
-      record.year || '';
-
-    document.getElementById('sjamCallMonth').value =
-      record.month || '';
-
-    document.getElementById('sjamCallDay').value =
-      record.day || '';
+    document.getElementById('sjamCallDate').value =
+  `${record.year}-${String(record.month).padStart(2, '0')}-${String(record.day).padStart(2, '0')}`;
 
     document.getElementById('sjamCallBil').value =
       record.bil || '';
