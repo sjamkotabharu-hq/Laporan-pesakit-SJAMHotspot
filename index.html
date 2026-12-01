@@ -2857,10 +2857,10 @@ try {
   console.log("SAVE SUCCESS:", recordData.id);
 
   showToast(
-    editId
-      ? "Rekod berjaya dikemaskini ke Firebase."
-      : "Rekod baharu berjaya disimpan ke Firebase."
-  );
+  editId
+    ? "Rekod berjaya dikemaskini ke sistem anda."
+    : "Rekod baharu berjaya disimpan ke sistem anda."
+);
 
   resetFormToNew();
 
@@ -5696,44 +5696,70 @@ if ("serviceWorker" in navigator) {
   });
 }
 
+</script>
+</script>
+
+<!-- =========================================
+     SJAM AUTO UPPERCASE
+     ========================================= -->
 
 <script>
-// =====================================================
-// AUTO UPPERCASE - BORANG REKOD AMBULANS
-// =====================================================
+(function () {
 
-document.addEventListener('input', function(event) {
+  // PAPARAN HURUF BESAR
+  const style = document.createElement('style');
 
-  const target = event.target;
+  style.textContent = `
+    #ambulanceForm input[type="text"],
+    #ambulanceForm textarea {
+      text-transform: uppercase !important;
+    }
+  `;
 
-  // Hanya aktif dalam borang Add New Record
-  if (!target.closest('#ambulanceForm')) return;
+  document.head.appendChild(style);
 
-  // Input teks dan textarea sahaja
-  if (
-    target.matches('#ambulanceForm input[type="text"]') ||
-    target.matches('#ambulanceForm textarea')
-  ) {
 
-    const start = target.selectionStart;
-    const end = target.selectionEnd;
+  // TUKAR HURUF SEMASA MENAIP
+  document.addEventListener('input', function(event) {
 
-    target.value = target.value.toUpperCase();
+    const field = event.target;
 
-    // Kekalkan kedudukan cursor
-    if (start !== null && end !== null) {
-      target.setSelectionRange(start, end);
+    if (!field.closest('#ambulanceForm')) return;
+
+    if (
+      field.matches('#ambulanceForm input[type="text"]') ||
+      field.matches('#ambulanceForm textarea')
+    ) {
+
+      const start = field.selectionStart;
+      const end = field.selectionEnd;
+
+      const newValue = field.value.toUpperCase();
+
+      if (field.value !== newValue) {
+
+        field.value = newValue;
+
+        if (start !== null && end !== null) {
+          field.setSelectionRange(start, end);
+        }
+
+      }
+
     }
 
-  }
+  }, true);
 
-});
+  console.log('SJAM AUTO UPPERCASE AKTIF');
 
-// =====================================================
-// TAMAT AUTO UPPERCASE
-// =====================================================
+})();
 </script>
+
 </body>
 </html>
+</body>
+</html>
+
+
 
 
