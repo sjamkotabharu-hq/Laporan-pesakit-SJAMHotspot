@@ -2611,24 +2611,6 @@ renderRecordsList();
 }
 
 
-/* =====================================================
-   SISTEM PENAPIS BULAN REKOD
-   ===================================================== */
-
-// Dapatkan bulan semasa
-function getCurrentMonthKey() {
-
-  const today = new Date();
-
-  const year = today.getFullYear();
-
-  const month = String(
-    today.getMonth() + 1
-  ).padStart(2, '0');
-
-  return `${year}-${month}`;
-}
-
 
 /* =====================================================
    SISTEM PENAPIS BULAN REKOD
@@ -6171,15 +6153,58 @@ window.sjamDeleteOdometer = async function (id) {
 
   
 
+/* ==========================================================
+   SJAM MODULE INITIALIZATION
+   FIREBASE READY CONTROL
+   ========================================================== */
+
+let sjamCloudStarted = false;
+
+async function startCloudModules() {
+
+  if (sjamCloudStarted) return;
+
+  if (!window.sjamFirebase) {
+    console.log('Menunggu Firebase Bridge...');
+    return;
+  }
+
+  if (!window.sjamFirebase.isReady()) {
+    console.error('Firebase Authentication belum tersedia.');
+    sjamNotify('Firebase belum bersedia.');
+    return;
+  }
+
+  sjamCloudStarted = true;
+
+  console.log('SJAM CLOUD INITIALIZATION START');
+
+  try {
+
+    await sjamStartCallCardCloud();
+
+    await sjamStartOdometerCloud();
+
+    console.log('SJAM CLOUD INITIALIZATION COMPLETE');
+
+  } catch (error) {
+
+    sjamCloudStarted = false;
+
+    console.error('SJAM CLOUD ERROR:', error);
+
+    sjamNotify(
+      'Cloud gagal dimulakan: ' +
+      (error.code || error.message)
+    );
+
+  }
+
+}
 
 function sjamInitModules() {
 
-  if (
-    !document.getElementById('sjamCallCardRecords') ||
-    !document.getElementById('sjamOdometerRecords')
-  ) {
-    return;
-  }
+  console.log('SJAM MODULE INITIALIZATION');
 
   window.sjamResetCallCard();
   window.sjamResetOdometer();
@@ -6187,44 +6212,23 @@ function sjamInitModules() {
   window.sjamRenderCallCards();
   window.sjamRenderOdometers();
 
-  // PASTIKAN AUTHENTICATION SIAP DAHULU
-  async function startCloudModules() {
+  // DENGAR ISYARAT FIREBASE BRIDGE
+  window.addEventListener(
+    'sjamFirebaseReady',
+    startCloudModules
+  );
 
-    try {
-
-      if (
-        !window.sjamFirebase ||
-        !window.sjamFirebase.isReady()
-      ) {
-        console.error('Firebase belum bersedia.');
-        sjamNotify('Firebase belum bersedia.');
-        return;
-      }
-
-      await sjamStartCallCardCloud();
-
-      await sjamStartOdometerCloud();
-
-    } catch (error) {
-
-      console.error('SJAM CLOUD INITIALIZATION ERROR:', error);
-
-      sjamNotify(
-        'Cloud gagal dimulakan: ' +
-        (error.code || error.message)
-      );
-
-    }
-
+  // SEMAK JIKA FIREBASE SUDAH SIAP
+  if (
+    window.sjamFirebase &&
+    window.sjamFirebase.isReady()
+  ) {
+    startCloudModules();
   }
-
-  startCloudModules();
-
-  console.log('SJAM MODULE INITIALIZATION STARTED');
 
 }
 
-
+// MULAKAN SELEPAS HTML SIAP
 if (document.readyState === 'loading') {
 
   document.addEventListener(
@@ -6238,6 +6242,7 @@ if (document.readyState === 'loading') {
   sjamInitModules();
 
 }
+
 
 })();
 
@@ -6318,7 +6323,7 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
-</body>
-</html>
+
+
 
 
