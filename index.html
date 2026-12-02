@@ -5125,6 +5125,7 @@ window.sjamResetCallCard = function () {
    2.2 MIGRASI LOCALSTORAGE KE FIREBASE
    ========================================================== */
 
+
 async function sjamMigrateCallCards() {
 
   try {
@@ -5148,11 +5149,18 @@ async function sjamMigrateCallCards() {
 
     console.log('CALL CARD MIGRATION RESULT:', result);
 
-    sjamNotify(
-      result.added > 0
-        ? `${result.added} rekod Call Card lama berjaya dipindahkan ke Cloud.`
-        : 'Rekod Call Card lama sudah tersedia dalam Cloud.'
-    );
+    // PADAM SALINAN LAMA SELEPAS MIGRASI BERJAYA
+    localStorage.removeItem(CALL_KEY);
+
+    if (result.added > 0) {
+
+      sjamNotify(
+        `${result.added} rekod Call Card lama berjaya dipindahkan ke sistem.`
+      );
+
+    }
+
+    console.log('CALL CARD MIGRATION SELESAI.');
 
   } catch (error) {
 
