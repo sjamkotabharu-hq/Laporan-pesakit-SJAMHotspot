@@ -5861,6 +5861,34 @@ async function sjamStartOdometerCloud() {
 
   };
 
+
+/* ==========================================================
+   ODOMETER - PAPAR / SEMBUNYIKAN SEJARAH REKOD
+   ========================================================== */
+
+window.sjamToggleOdometerRecords = function () {
+
+  const panel = document.getElementById(
+    'sjamOdometerRecordsPanel'
+  );
+
+  if (!panel) {
+    console.error('Panel Odometer tidak dijumpai.');
+    return;
+  }
+
+  panel.classList.toggle('sjam-extra-hidden');
+
+  // Paparkan rekod terkini apabila panel dibuka
+  if (!panel.classList.contains('sjam-extra-hidden')) {
+
+    window.sjamRenderOdometers();
+
+  }
+
+};
+
+
   
 /* ==========================================================
    10. ODOMETER - SIMPAN KE FIREBASE
@@ -6323,6 +6351,9 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
+
+
+
 
 
 
