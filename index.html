@@ -727,20 +727,20 @@ textarea {
 /* ==========================================================================
        PRINT STYLESHEET (CETAKAN REKOD RASMI)
        ========================================================================== */
-
+    
 /* =====================================================
    PRINT STYLESHEET - LAPORAN PDF RASMI
    ===================================================== */
 
 @media print {
 
-/* Tetapan kertas A4 */
+  /* Tetapan kertas A4 */
   @page {
     size: A4;
     margin: 12mm;
   }
 
-html,
+  html,
   body {
     width: 100% !important;
     height: auto !important;
@@ -748,65 +748,65 @@ html,
     background: #FFFFFF !important;
   }
 
-/* Sembunyikan keseluruhan aplikasi */
+  /* Sembunyikan keseluruhan aplikasi */
   body > * {
     display: none !important;
   }
 
-/* Paparkan kawasan laporan sahaja */
+  /* Paparkan kawasan laporan sahaja */
   body > #printArea {
     display: block !important;
     position: static !important;
 
-width: 100% !important;
+    width: 100% !important;
     height: auto !important;
 
-margin: 0 !important;
+    margin: 0 !important;
     padding: 0 !important;
 
-background: #FFFFFF !important;
+    background: #FFFFFF !important;
     color: #000000 !important;
 
-font-family: Arial, sans-serif !important;
+    font-family: Arial, sans-serif !important;
     font-size: 10pt !important;
 
-white-space: normal !important;
+    white-space: normal !important;
     overflow: visible !important;
   }
 
-/* Pastikan kandungan laporan kelihatan */
+  /* Pastikan kandungan laporan kelihatan */
   #printArea,
   #printArea * {
     visibility: visible !important;
   }
 
-/* Tetapan jadual laporan */
+  /* Tetapan jadual laporan */
   #printArea table {
     display: table !important;
     width: 100% !important;
     border-collapse: collapse !important;
   }
 
-#printArea thead {
+  #printArea thead {
     display: table-header-group !important;
   }
 
-#printArea tbody {
+  #printArea tbody {
     display: table-row-group !important;
   }
 
-#printArea tr {
+  #printArea tr {
     display: table-row !important;
   }
 
-#printArea th,
+  #printArea th,
   #printArea td {
     display: table-cell !important;
     border: 1px solid #CBD5E1 !important;
     padding: 8px !important;
   }
 
-/* Elakkan bahagian laporan terputus */
+  /* Elakkan bahagian laporan terputus */
   #printArea h2,
   #printArea h3,
   #printArea table,
@@ -816,6 +816,7 @@ white-space: normal !important;
   }
 
 }
+
 
 /* =========================================================
    SJAM CALL CARD & ODOMETER MODULE
@@ -1041,11 +1042,11 @@ white-space: normal !important;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-.sjam-extra-grid-3 {
+  .sjam-extra-grid-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-.sjam-extra-card {
+  .sjam-extra-card {
     padding: 20px;
   }
 }
@@ -1055,11 +1056,11 @@ white-space: normal !important;
     grid-template-columns: 1fr;
   }
 
-.sjam-extra-actions {
+  .sjam-extra-actions {
     flex-direction: column;
   }
 
-.sjam-extra-actions .btn {
+  .sjam-extra-actions .btn {
     width: 100%;
   }
 }
@@ -1074,7 +1075,7 @@ white-space: normal !important;
   width: 100%;
 }
 
-</style>
+  </style>
 </head>
 <body>
 
@@ -1155,28 +1156,30 @@ white-space: normal !important;
         </div>
       </div>
 
+
 <!-- ==================================================
      STATISTIK ZON & ANALISIS KES AMBULANS
      ================================================== -->
 
 <div class="card">
 
-<div class="card-header">
+  <div class="card-header">
 
-<h2 class="card-title">
+    <h2 class="card-title">
       STATISTIK ZON & ANALISIS KES
     </h2>
 
-<span class="badge" id="zoneStatsMonth">
+    <span class="badge" id="zoneStatsMonth">
       Bulan Semasa
     </span>
 
-</div>
+  </div>
 
-<!-- GRID 6 KATEGORI -->
+  
+  <!-- GRID 6 KATEGORI -->
   <div class="stats-grid">
 
-<!-- RED ZONE -->
+  <!-- RED ZONE -->
   <div class="stat-box"
     style="background-color:#FCE7E7; border-color:#E8BABA;">
     <div class="stat-number"
@@ -1184,7 +1187,7 @@ white-space: normal !important;
     <div class="stat-label">RED ZONE</div>
   </div>
 
-<!-- YELLOW ZONE -->
+  <!-- YELLOW ZONE -->
   <div class="stat-box"
     style="background-color:#FFF1D6; border-color:#E8D09A;">
     <div class="stat-number"
@@ -1192,7 +1195,7 @@ white-space: normal !important;
     <div class="stat-label">YELLOW ZONE</div>
   </div>
 
-<!-- GREEN ZONE -->
+  <!-- GREEN ZONE -->
   <div class="stat-box"
     style="background-color:#E0F1E5; border-color:#B7D8C0;">
     <div class="stat-number"
@@ -1200,7 +1203,7 @@ white-space: normal !important;
     <div class="stat-label">GREEN ZONE</div>
   </div>
 
-<!-- STANDDOWN -->
+  <!-- STANDDOWN -->
   <div class="stat-box"
     style="background-color:#E8EAF0; border-color:#C8CDD8;">
     <div class="stat-number"
@@ -1208,7 +1211,7 @@ white-space: normal !important;
     <div class="stat-label">STANDDOWN</div>
   </div>
 
-<!-- ASTHMA BAY -->
+  <!-- ASTHMA BAY -->
   <div class="stat-box"
     style="background-color:#EEE8FA; border-color:#D1C4E9;">
     <div class="stat-number"
@@ -1216,7 +1219,7 @@ white-space: normal !important;
     <div class="stat-label">ASTHMA BAY</div>
   </div>
 
-<!-- ORTHO BAY -->
+   <!-- ORTHO BAY -->
   <div class="stat-box"
     style="background-color:#DDF3F0; border-color:#A9DCD5;">
     <div class="stat-number"
@@ -1226,7 +1229,7 @@ white-space: normal !important;
 
 </div>
 
-<!-- JUMLAH KESELURUHAN -->
+  <!-- JUMLAH KESELURUHAN -->
   <div style="
     background-color:var(--pastel-blue);
     border:1px solid var(--pastel-blue-border);
@@ -1236,18 +1239,18 @@ white-space: normal !important;
     margin-top:12px;
   ">
 
-<div class="stat-label">
+    <div class="stat-label">
       JUMLAH KESELURUHAN 6 KATEGORI   
  </div>
 
-<div class="stat-number"
+    <div class="stat-number"
       id="statZoneTotal">
       0
     </div>
 
-</div>
+  </div>
 
-<p style="
+  <p style="
     font-size:0.78rem;
     color:var(--text-muted);
     margin-top:10px;
@@ -1260,68 +1263,72 @@ white-space: normal !important;
 
 <!-- TAMAT STATISTIK ZON -->
 
+
 <!-- ==================================================
      ANALISIS GRAF ZON AMBULANS
      ================================================== -->
 
 <div class="card">
 
-<div class="card-header">
+  <div class="card-header">
 
-<h2 class="card-title">
+    <h2 class="card-title">
       GRAF & ANALISIS OPERASI
     </h2>
 
-</div>
+  </div>
 
-<!-- PILIH BULAN ANALISIS -->
+  <!-- PILIH BULAN ANALISIS -->
   <div class="form-group" style="margin-bottom:18px;">
 
-<label for="dashboardStatsMonth">
+    <label for="dashboardStatsMonth">
       PILIH BULAN ANALISIS:
     </label>
 
-<select
+    <select
       id="dashboardStatsMonth"
       onchange="updateDashboard()">
     </select>
 
-<small style="color:var(--text-muted);">
+    <small style="color:var(--text-muted);">
       Pilih bulan untuk melihat statistik dan graf.
     </small>
 
-</div>
+  </div>
 
-<!-- GRAF PERBANDINGAN -->
+
+  <!-- GRAF PERBANDINGAN -->
   <div style="margin-bottom:24px;">
 
-<h3 style="font-size:0.95rem;margin-bottom:12px;">
+    <h3 style="font-size:0.95rem;margin-bottom:12px;">
       1. GRAF PERBANDINGAN ZON
     </h3>
 
-<div id="chartZoneComparison"></div>
+    <div id="chartZoneComparison"></div>
 
-</div>
+  </div>
 
-<!-- GRAF PERATUSAN -->
+
+  <!-- GRAF PERATUSAN -->
   <div style="margin-bottom:24px;">
 
-<h3 style="font-size:0.95rem;margin-bottom:12px;">
+    <h3 style="font-size:0.95rem;margin-bottom:12px;">
       2. PERATUSAN MENGIKUT ZON
     </h3>
 
-<div id="chartZonePercentage"></div>
+    <div id="chartZonePercentage"></div>
 
-</div>
+  </div>
 
-<!-- GRAF TREND BULANAN -->
+
+  <!-- GRAF TREND BULANAN -->
   <div>
 
-<h3 style="font-size:0.95rem;margin-bottom:12px;">
+    <h3 style="font-size:0.95rem;margin-bottom:12px;">
       3. TREND OPERASI BULANAN
     </h3>
 
-<p style="
+    <p style="
       font-size:0.8rem;
       color:var(--text-muted);
       margin-bottom:12px;
@@ -1329,10 +1336,12 @@ white-space: normal !important;
       Perbandingan jumlah kes bagi enam bulan terkini.
     </p>
 
+    
 <div id="chartMonthlyTrend"></div>
 
-</div>
+  </div>
 
+  
 <!-- ==================================================
      PENGURUSAN EKSPORT LAPORAN BULANAN & TAHUNAN
      ================================================== -->
@@ -1343,50 +1352,50 @@ white-space: normal !important;
   padding-top:18px;
 ">
 
-<h3 style="margin-bottom:12px;font-size:1rem;">
+  <h3 style="margin-bottom:12px;font-size:1rem;">
     EKSPORT LAPORAN STATISTIK
   </h3>
 
-<!-- LAPORAN BULANAN -->
+  <!-- LAPORAN BULANAN -->
   <div class="form-group" style="margin-bottom:16px;">
 
-<label for="dashboardStatsMonth">
+    <label for="dashboardStatsMonth">
       LAPORAN BULANAN:
     </label>
 
-<button
+    <button
       type="button"
       class="btn btn-primary btn-block"
       onclick="printMonthlyZoneReport()">
 
-JANA LAPORAN BULANAN (PDF)
+      JANA LAPORAN BULANAN (PDF)
 
-</button>
+    </button>
 
-</div>
+  </div>
 
-<!-- LAPORAN TAHUNAN -->
+  <!-- LAPORAN TAHUNAN -->
   <div class="form-group">
 
-<label for="dashboardStatsYear">
+    <label for="dashboardStatsYear">
       PILIH TAHUN LAPORAN:
     </label>
 
-<select id="dashboardStatsYear">
+    <select id="dashboardStatsYear">
     </select>
 
-<button
+    <button
       type="button"
       class="btn btn-sage btn-block"
       onclick="printAnnualZoneReport()">
 
-JANA LAPORAN TAHUNAN (PDF)
+      JANA LAPORAN TAHUNAN (PDF)
 
-</button>
+    </button>
 
-</div>
+  </div>
 
-<p style="
+  <p style="
     font-size:0.78rem;
     color:var(--text-muted);
     text-align:center;
@@ -1423,6 +1432,8 @@ ASTHMA BAY dan ORTHO BAY.
       </div>
     </section>
 
+
+
 <!-- ======================================================================
          PAPARAN 2: BORANG REKOD AMBULANS (ADD / EDIT RECORD)
          ====================================================================== -->
@@ -1434,9 +1445,9 @@ ASTHMA BAY dan ORTHO BAY.
 
 <div class="sjam-extra-module">
 
-<div class="sjam-extra-card">
+  <div class="sjam-extra-card">
 
-<div class="sjam-extra-header">
+    <div class="sjam-extra-header">
       <div>
         <h2 class="sjam-extra-title">
           📋 PENGURUSAN CALL CARD
@@ -1448,18 +1459,18 @@ ASTHMA BAY dan ORTHO BAY.
       <span class="badge">LOCAL STORAGE</span>
     </div>
 
-<input type="hidden" id="sjamCallEditId">
+    <input type="hidden" id="sjamCallEditId">
 
-<!-- MAKLUMAT CALL CARD -->
+    <!-- MAKLUMAT CALL CARD -->
     <div class="sjam-extra-section">
 
-<div class="sjam-extra-section-title">
+      <div class="sjam-extra-section-title">
         MAKLUMAT CALL CARD
       </div>
 
-<div class="sjam-extra-grid">
+      <div class="sjam-extra-grid">
 
-<div class="sjam-extra-field">
+        <div class="sjam-extra-field">
   <label for="sjamCallLocation">KOD LOKASI</label>
   <input type="text"
     id="sjamCallLocation"
@@ -1468,93 +1479,95 @@ ASTHMA BAY dan ORTHO BAY.
     style="background:#E4EFE9; font-weight:700; color:#436B58;">
 </div>
 
-<div class="sjam-extra-field">
+        <div class="sjam-extra-field">
   <label for="sjamCallDate">TARIKH</label>
   <input type="date"
     id="sjamCallDate">
 </div>
 
-<div class="sjam-extra-field">
+        <div class="sjam-extra-field">
           <label for="sjamCallBil">BIL.</label>
           <input type="number" id="sjamCallBil"
             min="1" placeholder="Bilangan Kes Harini">
         </div>
 
-<div class="sjam-extra-field">
+        <div class="sjam-extra-field">
           <label for="sjamCallCardNo">CALL CARD NO.</label>
           <input type="text" id="sjamCallCardNo"
             placeholder="Masukkan Call Card No.">
         </div>
 
-<div class="sjam-extra-field">
+        <div class="sjam-extra-field">
           <label for="sjamCallVehicle">NO. KENDERAAN AMBULANS</label>
           <input type="text" id="sjamCallVehicle"
             placeholder="Contoh: VEM 1911">
         </div>
 
-</div>
+        
 
-<div style="margin-top:16px;">
+      </div>
 
-<label>AMB. TEAM TYPE</label>
+      <div style="margin-top:16px;">
 
-<div class="sjam-extra-radio-group"
+        <label>AMB. TEAM TYPE</label>
+
+        <div class="sjam-extra-radio-group"
           style="margin-top:10px;">
 
-<label class="sjam-extra-radio">
+          <label class="sjam-extra-radio">
             <input type="radio"
               name="sjamCallTeamType"
               value="Spc">
             Spc
           </label>
 
-<label class="sjam-extra-radio">
+          <label class="sjam-extra-radio">
             <input type="radio"
               name="sjamCallTeamType"
               value="Adv">
             Adv
           </label>
 
-<label class="sjam-extra-radio">
+          <label class="sjam-extra-radio">
             <input type="radio"
               name="sjamCallTeamType"
               value="Bas">
             Bas
           </label>
 
-</div>
+        </div>
 
-</div>
+      </div>
 
-</div>
+    </div>
 
-<!-- TINDAKAN CALL CARD -->
+       <!-- TINDAKAN CALL CARD -->
 
-<div class="sjam-extra-actions">
+    <div class="sjam-extra-actions">
 
-<button type="button"
+      <button type="button"
         class="btn btn-secondary"
         onclick="sjamResetCallCard()">
         Kosongkan
       </button>
 
-<button type="button"
+      <button type="button"
         class="btn btn-sage"
         onclick="sjamToggleCallCardRecords()">
         SEJARAH REKOD
       </button>
 
-</div>
+    </div>
     <!-- SENARAI CALL CARD -->
     <div id="sjamCallCardRecordsPanel"
       class="sjam-extra-section sjam-extra-hidden"
       style="margin-top:18px;">
 
-<div class="sjam-extra-section-title">
+      <div class="sjam-extra-section-title">
         SENARAI CALL CARD DISIMPAN
       </div>
 
-<div class="sjam-extra-field">
+      <div class="sjam-extra-field">
         <label for="sjamCallCardSearch">
           Cari Call Card
         </label>
@@ -1564,27 +1577,28 @@ ASTHMA BAY dan ORTHO BAY.
           oninput="sjamRenderCallCards()">
       </div>
 
-<div id="sjamCallCardRecords"
+      <div id="sjamCallCardRecords"
         style="margin-top:14px;">
 
-<div class="sjam-extra-empty">
+        <div class="sjam-extra-empty">
           Belum ada rekod Call Card.
         </div>
 
-</div>
+      </div>
 
-</div>
+    </div>
 
-</div>
+  </div>
 
-<!-- =========================================================
+
+  <!-- =========================================================
        MODUL KHAS 2: AMBULANCE ODOMETER
        LOCALSTORAGE - KIRAAN AUTOMATIK
        ========================================================= -->
 
-<div class="sjam-extra-card">
+  <div class="sjam-extra-card">
 
-<div class="sjam-extra-header">
+    <div class="sjam-extra-header">
       <div>
         <h2 class="sjam-extra-title">
           🚑 AMBULANCE ODOMETER (KM)
@@ -1594,21 +1608,21 @@ ASTHMA BAY dan ORTHO BAY.
         </p>
       </div>
 
-<span class="badge">AUTO CALCULATION</span>
+      <span class="badge">AUTO CALCULATION</span>
     </div>
 
-<input type="hidden" id="sjamOdometerEditId">
+    <input type="hidden" id="sjamOdometerEditId">
 
-<!-- INPUT ODOMETER -->
+    <!-- INPUT ODOMETER -->
     <div class="sjam-extra-section">
 
-<div class="sjam-extra-section-title">
+      <div class="sjam-extra-section-title">
         MASUKKAN BACAAN ODOMETER (NOMBOR 3 ANGKA TERAKHIR)
       </div>
 
-<div class="sjam-extra-grid sjam-odometer-pair-grid">
+      <div class="sjam-extra-grid sjam-odometer-pair-grid">
 
-<div class="sjam-extra-field">
+        <div class="sjam-extra-field">
           <label for="sjamOdoA">
             A. START (KM)
           </label>
@@ -1620,7 +1634,7 @@ ASTHMA BAY dan ORTHO BAY.
             oninput="sjamCalculateOdometer()">
         </div>
 
-<div class="sjam-extra-field">
+        <div class="sjam-extra-field">
           <label for="sjamOdoB">
             B. SCENE (KM)
           </label>
@@ -1632,7 +1646,7 @@ ASTHMA BAY dan ORTHO BAY.
             oninput="sjamCalculateOdometer()">
         </div>
 
-<div class="sjam-extra-field">
+        <div class="sjam-extra-field">
           <label for="sjamOdoC">
             C. DESTINATION (KM)
           </label>
@@ -1644,7 +1658,7 @@ ASTHMA BAY dan ORTHO BAY.
             oninput="sjamCalculateOdometer()">
         </div>
 
-<div class="sjam-extra-field">
+        <div class="sjam-extra-field">
           <label for="sjamOdoD">
             D. RESTART (KM)
           </label>
@@ -1656,67 +1670,67 @@ ASTHMA BAY dan ORTHO BAY.
             oninput="sjamCalculateOdometer()">
         </div>
 
-</div>
+      </div>
 
-</div>
+    </div>
 
-<!-- HASIL KIRAAN AUTOMATIK -->
+    <!-- HASIL KIRAAN AUTOMATIK -->
     <div class="sjam-extra-results">
 
-<div class="sjam-extra-section-title">
+      <div class="sjam-extra-section-title">
         PENGIRAAN JARAK AUTOMATIK
       </div>
 
-<div class="sjam-extra-result-row">
+      <div class="sjam-extra-result-row">
         <span>Distance to Scene (B-A)</span>
         <span class="sjam-extra-result-value"
           id="sjamOdoDistanceScene">- KM</span>
       </div>
 
-<div class="sjam-extra-result-row">
+      <div class="sjam-extra-result-row">
         <span>Distance to Hospital (C-B)</span>
         <span class="sjam-extra-result-value"
           id="sjamOdoDistanceHospital">- KM</span>
       </div>
 
-<div class="sjam-extra-result-row">
+      <div class="sjam-extra-result-row">
         <strong>Cycle Distance (D-A)</strong>
         <strong class="sjam-extra-result-value"
           id="sjamOdoCycleDistance">- KM</strong>
       </div>
 
-</div>
+    </div>
 
-<!-- KATEGORI JARAK AUTOMATIK -->
+    <!-- KATEGORI JARAK AUTOMATIK -->
     <div class="sjam-extra-section">
 
-<div class="sjam-extra-section-title">
+      <div class="sjam-extra-section-title">
         KATEGORI DISTANCE TO SCENE (B-A)
       </div>
 
-<div class="sjam-extra-category">
+      <div class="sjam-extra-category">
 
-<div class="sjam-extra-category-item"
+        <div class="sjam-extra-category-item"
           id="sjamOdoCategoryBelow">
-          <5 KM
+          &lt;5 KM
           <div>○</div>
         </div>
 
-<div class="sjam-extra-category-item"
+        <div class="sjam-extra-category-item"
           id="sjamOdoCategoryMiddle">
           5-10 KM
           <div>○</div>
         </div>
 
-<div class="sjam-extra-category-item"
+        <div class="sjam-extra-category-item"
           id="sjamOdoCategoryAbove">
-          >10 KM
+          &gt;10 KM
           <div>○</div>
         </div>
 
-</div>
+      </div>
 
-<p style="
+      <p style="
         font-size:0.78rem;
         color:#64748B;
         margin-top:12px;
@@ -1725,62 +1739,62 @@ ASTHMA BAY dan ORTHO BAY.
 berdasarkan Distance to Scene (B-A).
       </p>
 
-</div>
+    </div>
 
-<!-- TINDAKAN ODOMETER -->
+       <!-- TINDAKAN ODOMETER -->
 
-<div class="sjam-extra-actions">
+    <div class="sjam-extra-actions">
 
-<button type="button"
+      <button type="button"
         class="btn btn-secondary"
         onclick="sjamResetOdometer()">
         Kosongkan
       </button>
 
-<button type="button"
+      <button type="button"
         class="btn btn-sage"
         onclick="sjamToggleOdometerRecords()">
         SEJARAH REKOD
       </button>
 
-</div>
+    </div>
    <!-- SIMPAN CALL CARD + ODOMETER SEKALI GUS -->
 
-<div style="margin-top:18px;">
+    <div style="margin-top:18px;">
 
-<button
+      <button
         type="button"
         id="sjamSaveAllRecordsBtn"
         class="btn btn-primary btn-block"
         onclick="sjamSaveAllRecords()">
 
-SIMPAN SEMUA REKOD
+        SIMPAN SEMUA REKOD
 
-</button>
+      </button>
 
-<p style="
+      <p style="
         text-align:center;
         font-size:0.78rem;
         color:#64748B;
         margin-top:8px;
       ">
 
-Call Card dan Odometer akan disimpan
+        Call Card dan Odometer akan disimpan
         bersama menggunakan satu tindakan.
 
-</p>
+      </p>
 
-</div>
+    </div>
     <!-- SENARAI ODOMETER -->
     <div id="sjamOdometerRecordsPanel"
       class="sjam-extra-section sjam-extra-hidden"
       style="margin-top:18px;">
 
-<div class="sjam-extra-section-title">
+      <div class="sjam-extra-section-title">
         SENARAI ODOMETER DISIMPAN
       </div>
 
-<div class="sjam-extra-field">
+      <div class="sjam-extra-field">
         <label for="sjamOdometerSearch">
           Cari Rekod Odometer
         </label>
@@ -1790,24 +1804,25 @@ Call Card dan Odometer akan disimpan
           oninput="sjamRenderOdometers()">
       </div>
 
-<div id="sjamOdometerRecords"
+      <div id="sjamOdometerRecords"
         style="margin-top:14px;">
 
-<div class="sjam-extra-empty">
+        <div class="sjam-extra-empty">
           Belum ada rekod odometer.
         </div>
 
-</div>
+      </div>
 
-</div>
+    </div>
 
-</div>
+  </div>
 
 </div>
 
 <!-- TAMAT MODUL CALL CARD & ODOMETER -->
 
-<form id="ambulanceForm" onsubmit="saveRecord(event)">
+
+      <form id="ambulanceForm" onsubmit="saveRecord(event)">
         <input type="hidden" id="editRecordId" value="">
 
 <div class="card">
@@ -1833,7 +1848,7 @@ Call Card dan Odometer akan disimpan
     INFORM FROM MECC/NG 999:
   </label>
 
-<textarea
+  <textarea
     id="informFromMecc"
     placeholder="MASUKKAN MAKLUMAT DARIPADA MECC / NG 999">
   </textarea>
@@ -2063,6 +2078,7 @@ Call Card dan Odometer akan disimpan
     </h2>
   </div>
 
+
 <div class="pe-grid">
 
 <!-- GENERAL CONDITION - KOTAK BAHARU -->
@@ -2081,6 +2097,7 @@ Call Card dan Odometer akan disimpan
   <label for="peHead">Head -</label>
   <textarea id="peHead"></textarea>
 </div>
+
 
 <div class="pe-item form-group">
       <label for="peNeck">Neck -</label>
@@ -2147,21 +2164,21 @@ Call Card dan Odometer akan disimpan
             </div>
             <div class="form-group">
               <label for="zone">ZONE -</label>
-
+              
 <select id="zone">
   <option value="">-- Pilih Zon --</option>
 
-<option value="RED ZONE">RED ZONE</option>
+  <option value="RED ZONE">RED ZONE</option>
 
-<option value="YELLOW ZONE">YELLOW ZONE</option>
+  <option value="YELLOW ZONE">YELLOW ZONE</option>
 
-<option value="GREEN ZONE">GREEN ZONE</option>
+  <option value="GREEN ZONE">GREEN ZONE</option>
 
-<option value="STANDDOWN">STANDDOWN</option>
+  <option value="STANDDOWN">STANDDOWN</option>
 
-<option value="ASTHMA BAY">ASTHMA BAY</option>
+  <option value="ASTHMA BAY">ASTHMA BAY</option>
 
-<option value="ORTHO BAY">ORTHO BAY</option>
+  <option value="ORTHO BAY">ORTHO BAY</option>
 </select>         
    </div>
           </div>
@@ -2188,17 +2205,18 @@ Call Card dan Odometer akan disimpan
           <span class="badge" id="totalSavedBadge">0 Rekod</span>
         </div>
 
+
 <!-- PILIH BULAN REKOD -->
 <div class="form-group" style="margin-bottom: 16px;">
 
-<label for="monthFilter">
+  <label for="monthFilter">
     PILIH BULAN REKOD:
   </label>
 
-<select id="monthFilter" onchange="renderRecordsList()">
+  <select id="monthFilter" onchange="renderRecordsList()">
   </select>
 
-<small style="color: var(--text-muted);">
+  <small style="color: var(--text-muted);">
     Pilih bulan untuk melihat semua sejarah kes ambulans.
   </small>
 
@@ -2207,12 +2225,12 @@ Call Card dan Odometer akan disimpan
 <!-- CARIAN REKOD -->
 <div class="search-box">
 
-<svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
     <circle cx="11" cy="11" r="8"></circle>
     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
   </svg>
 
-<input
+  <input
     type="text"
     id="searchInput"
     placeholder="Cari CALL CARD NO atau TARIKH (YYYY-MM-DD)..."
@@ -2220,6 +2238,7 @@ Call Card dan Odometer akan disimpan
   >
 
 </div>
+
 
 <div id="recordsListContainer"></div>
       </div>
@@ -5774,7 +5793,7 @@ async function sjamMigrateOdometers() {
     sjamNotify(
       result.added > 0
         ? `${result.added} rekod Odometer berjaya dipindahkan ke Sistem.`
-        : 'Rekod Odometer lama sudah tersedia dalam Cloud.'
+        : 'Rekod Odometer lama sudah tersedia dalam Sistem anda.'
     );
 
   } catch (error) {
