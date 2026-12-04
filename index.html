@@ -1075,6 +1075,22 @@ textarea {
   width: 100%;
 }
 
+
+/* =====================================================
+   GABUNGAN VISUAL CALL CARD + ODOMETER
+   SATU KAD UTAMA
+   ===================================================== */
+
+.sjam-extra-module > .sjam-extra-card {
+  width: 100%;
+  margin: 20px 0;
+  border: 1px solid #CBD5E1;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(30, 41, 59, 0.05);
+  overflow: hidden;
+}
+
   </style>
 </head>
 <body>
@@ -1449,14 +1465,17 @@ ASTHMA BAY dan ORTHO BAY.
 
     <div class="sjam-extra-header">
       <div>
-        <h2 class="sjam-extra-title">
-          📋 PENGURUSAN CALL CARD
-        </h2>
-        <p class="sjam-extra-subtitle">
-          Rekod maklumat Call Card Ambulans
-        </p>
+        
+<h2 class="sjam-extra-title">
+  🚑 PENGURUSAN CALL CARD & ODOMETER
+</h2>
+
+<p class="sjam-extra-subtitle">
+  Rekod maklumat panggilan dan jarak perjalanan ambulans
+</p>
+
       </div>
-      <span class="badge">LOCAL STORAGE</span>
+      <span class="badge">FIREBASE CLOUD</span>
     </div>
 
     <input type="hidden" id="sjamCallEditId">
@@ -1541,71 +1560,24 @@ ASTHMA BAY dan ORTHO BAY.
 
     </div>
 
-       <!-- TINDAKAN CALL CARD -->
-
-    <div class="sjam-extra-actions">
-
-      <button type="button"
-        class="btn btn-secondary"
-        onclick="sjamResetCallCard()">
-        Kosongkan
-      </button>
-
-      <button type="button"
-        class="btn btn-sage"
-        onclick="sjamToggleCallCardRecords()">
-        SEJARAH REKOD
-      </button>
-
-    </div>
-    <!-- SENARAI CALL CARD -->
-    <div id="sjamCallCardRecordsPanel"
-      class="sjam-extra-section sjam-extra-hidden"
-      style="margin-top:18px;">
-
-      <div class="sjam-extra-section-title">
-        SENARAI CALL CARD DISIMPAN
-      </div>
-
-      <div class="sjam-extra-field">
-        <label for="sjamCallCardSearch">
-          Cari Call Card
-        </label>
-        <input type="text"
-          id="sjamCallCardSearch"
-          placeholder="Cari nombor Call Card..."
-          oninput="sjamRenderCallCards()">
-      </div>
-
-      <div id="sjamCallCardRecords"
-        style="margin-top:14px;">
-
-        <div class="sjam-extra-empty">
-          Belum ada rekod Call Card.
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-
+      
+    
   <!-- =========================================================
        MODUL KHAS 2: AMBULANCE ODOMETER
-       LOCALSTORAGE - KIRAAN AUTOMATIK
+       DIGABUNGKAN DALAM KAD CALL CARD
        ========================================================= -->
 
-  <div class="sjam-extra-card">
-
     <div class="sjam-extra-header">
-      <div>
-        <h2 class="sjam-extra-title">
-          🚑 AMBULANCE ODOMETER (KM)
-        </h2>
-        <p class="sjam-extra-subtitle">
-          Rekod jarak perjalanan ambulans
-        </p>
+          <div>
+        
+<h2 class="sjam-extra-title">
+  2. MAKLUMAT ODOMETER (KM)
+</h2>
+
+<p class="sjam-extra-subtitle">
+  Masukkan bacaan perjalanan ambulans untuk pengiraan automatik
+</p>
+
       </div>
 
       <span class="badge">AUTO CALCULATION</span>
@@ -1751,12 +1723,7 @@ berdasarkan Distance to Scene (B-A).
         Kosongkan
       </button>
 
-      <button type="button"
-        class="btn btn-sage"
-        onclick="sjamToggleOdometerRecords()">
-        SEJARAH REKOD
-      </button>
-
+      
     </div>
    <!-- SIMPAN CALL CARD + ODOMETER SEKALI GUS -->
 
@@ -1785,42 +1752,60 @@ berdasarkan Distance to Scene (B-A).
       </p>
 
     </div>
-    <!-- SENARAI ODOMETER -->
-    <div id="sjamOdometerRecordsPanel"
-      class="sjam-extra-section sjam-extra-hidden"
-      style="margin-top:18px;">
 
-      <div class="sjam-extra-section-title">
-        SENARAI ODOMETER DISIMPAN
-      </div>
+<div class="sjam-extra-actions">
 
-      <div class="sjam-extra-field">
-        <label for="sjamOdometerSearch">
-          Cari Rekod Odometer
-        </label>
-        <input type="text"
-          id="sjamOdometerSearch"
-          placeholder="Cari rekod..."
-          oninput="sjamRenderOdometers()">
-      </div>
+  <button type="button"
+    class="btn btn-sage btn-block"
+    onclick="sjamToggleCombinedRecords()">
 
-      <div id="sjamOdometerRecords"
-        style="margin-top:14px;">
+    SEJARAH SEMUA REKOD
 
-        <div class="sjam-extra-empty">
-          Belum ada rekod odometer.
-        </div>
+  </button>
 
-      </div>
+</div>
 
+    <!-- SEJARAH GABUNGAN CALL CARD & ODOMETER -->
+
+<div id="sjamCombinedRecordsPanel"
+  class="sjam-extra-section sjam-extra-hidden"
+  style="margin-top:18px;">
+
+  <div class="sjam-extra-section-title">
+    SEJARAH SEMUA REKOD AMBULANS
+  </div>
+
+  <div class="sjam-extra-field">
+
+    <label for="sjamCombinedSearch">
+      CARI REKOD
+    </label>
+
+    <input type="text"
+      id="sjamCombinedSearch"
+      placeholder="Cari Call Card No, tarikh atau ambulans..."
+      oninput="sjamRenderCombinedRecords()">
+
+  </div>
+
+  <div id="sjamCombinedRecords"
+    style="margin-top:14px;">
+
+    <div class="sjam-extra-empty">
+      Sedang mendapatkan rekod...
     </div>
 
   </div>
 
 </div>
 
+<!-- TAMAT SEJARAH GABUNGAN --> 
+
 <!-- TAMAT MODUL CALL CARD & ODOMETER -->
 
+</div>
+
+</div>
 
       <form id="ambulanceForm" onsubmit="saveRecord(event)">
         <input type="hidden" id="editRecordId" value="">
@@ -2569,16 +2554,105 @@ window.sjamFirebase = (function () {
 
   }
 
-  return {
+  
 
-    isReady: isReady,
-    save: save,
-    savePair: savePair,
-    remove: remove,
-    subscribe: subscribe,
-    migrate: migrate
+// PADAM CALL CARD DAN ODOMETER SECARA BERPASANGAN
+async function deletePair(id) {
 
-  };
+  // SEMAK FIREBASE
+  validateCollection('callcard_records');
+  validateCollection('odometer_records');
+
+  // SEMAK ID REKOD
+  if (!id) {
+    throw new Error('ID rekod tidak sah.');
+  }
+
+  // BINA SATU BATCH
+  const batch = writeBatch(db);
+
+  // PADAM CALL CARD
+  batch.delete(
+    doc(db, 'callcard_records', id)
+  );
+
+  // PADAM ODOMETER
+  batch.delete(
+    doc(db, 'odometer_records', id)
+  );
+
+  // LAKSANAKAN KEDUA-DUA PADAMAN
+  await batch.commit();
+
+  return true;
+
+}
+
+
+// PADAM CALL CARD DAN ODOMETER SEKALI GUS
+async function deletePair(id) {
+
+  validateCollection('callcard_records');
+  validateCollection('odometer_records');
+
+  if (!id) {
+    throw new Error('ID rekod tidak sah.');
+  }
+
+  const batch = writeBatch(db);
+
+  batch.delete(
+    doc(db, 'callcard_records', id)
+  );
+
+  batch.delete(
+    doc(db, 'odometer_records', id)
+  );
+
+  await batch.commit();
+
+  return true;
+}
+
+
+// SENARAI FUNGSI FIREBASE
+
+
+async function deletePair(id) {
+
+  validateCollection('callcard_records');
+  validateCollection('odometer_records');
+
+  if (!id) {
+    throw new Error('ID rekod tidak sah.');
+  }
+
+  const batch = writeBatch(db);
+
+  batch.delete(
+    doc(db, 'callcard_records', id)
+  );
+
+  batch.delete(
+    doc(db, 'odometer_records', id)
+  );
+
+  await batch.commit();
+
+  return true;
+}
+
+return {
+
+  isReady: isReady,
+  save: save,
+  savePair: savePair,
+  deletePair: deletePair,
+  remove: remove,
+  subscribe: subscribe,
+  migrate: migrate
+
+};
 
 })();
 
@@ -5244,18 +5318,25 @@ if (document.readyState === 'loading') {
 
           function (list) {
 
-            sjamCallCards = list.sort((a, b) =>
-              (b.updatedAt || '').localeCompare(a.updatedAt || '')
-            );
+            
+sjamCallCards = list.sort((a, b) =>
+  (b.updatedAt || '').localeCompare(a.updatedAt || '')
+);
 
-            sjamCallCardCloudReady = true;
+sjamCallCardCloudReady = true;
 
-            window.sjamRenderCallCards();
+// Kemas kini sejarah Call Card
+window.sjamRenderCallCards();
 
-            console.log(
-              'CALL CARD CLOUD SYNC SUCCESS:',
-              sjamCallCards.length
-            );
+// Kemas kini sejarah gabungan secara automatik
+if (typeof window.sjamRenderCombinedRecords === 'function') {
+  window.sjamRenderCombinedRecords();
+}
+
+console.log(
+  'CALL CARD CLOUD SYNC SUCCESS:',
+  sjamCallCards.length
+);
 
           },
 
@@ -5561,13 +5642,15 @@ window.sjamEditCallCard = function (id) {
 
   window.sjamCalculateOdometer();
 
-  document.getElementById(
-    'sjamCallCardRecordsPanel'
-  ).classList.add('sjam-extra-hidden');
+  
+const combinedPanel = document.getElementById(
+  'sjamCombinedRecordsPanel'
+);
 
-  document.getElementById(
-    'sjamOdometerRecordsPanel'
-  ).classList.add('sjam-extra-hidden');
+if (combinedPanel) {
+  combinedPanel.classList.add('sjam-extra-hidden');
+}
+
 
   document.getElementById('sjamCallCardNo')
     .scrollIntoView({
@@ -5585,6 +5668,7 @@ window.sjamEditCallCard = function (id) {
    2.9 DELETE CALL CARD DARI FIREBASE
    ========================================================== */
 
+
 window.sjamDeleteCallCard = async function (id) {
 
   const record = sjamCallCards.find(
@@ -5594,32 +5678,29 @@ window.sjamDeleteCallCard = async function (id) {
   if (!record) return;
 
   if (!confirm(
-    'Adakah anda pasti mahu memadam Call Card ' +
-    record.callCardNo + '?'
+    'Padam Call Card dan Odometer ini?'
   )) return;
 
   try {
 
-    await window.sjamFirebase.remove(
-      'callcard_records',
-      id
-    );
+    await window.sjamFirebase.deletePair(id);
 
-    sjamNotify('Call Card anda berjaya dipadam dari sistem.');
+    sjamNotify(
+      'Call Card dan Odometer berjaya dipadam.'
+    );
 
   } catch (error) {
 
-    console.error('CALL CARD DELETE ERROR:', error);
+    console.error('DELETE ERROR:', error);
 
     sjamNotify(
-      'Gagal memadam Call Card: ' +
+      'Gagal memadam: ' +
       (error.code || error.message)
     );
 
   }
 
 };
-
 
 /* ==========================================================
    2.10 TAMAT MODUL CALL CARD FIREBASE
@@ -5816,6 +5897,12 @@ async function sjamMigrateOdometers() {
    8B. ODOMETER - FIREBASE REALTIME SYNC
    ========================================================== */
 
+
+/* ==========================================================
+   8B. ODOMETER - FIREBASE REALTIME SYNC
+   PEMBETULAN REALTIME FIREBASE
+   ========================================================== */
+
 async function sjamStartOdometerCloud() {
 
   if (
@@ -5823,7 +5910,13 @@ async function sjamStartOdometerCloud() {
     !window.sjamFirebase.isReady()
   ) {
 
-    console.error('Firebase belum tersedia untuk Odometer.');
+    console.error(
+      'Firebase belum tersedia untuk Odometer.'
+    );
+
+    sjamNotify(
+      'Firebase belum bersedia untuk Odometer.'
+    );
 
     return;
 
@@ -5831,13 +5924,19 @@ async function sjamStartOdometerCloud() {
 
   try {
 
+    // 1. MIGRASI REKOD LAMA
     await sjamMigrateOdometers();
 
+    // 2. HENTIKAN LISTENER LAMA JIKA ADA
     if (sjamOdometerUnsubscribe) {
+
       sjamOdometerUnsubscribe();
+
       sjamOdometerUnsubscribe = null;
+
     }
 
+    // 3. MULAKAN FIREBASE REALTIME LISTENER
     sjamOdometerUnsubscribe =
       window.sjamFirebase.subscribe(
 
@@ -5845,13 +5944,21 @@ async function sjamStartOdometerCloud() {
 
         function (list) {
 
+          // TERIMA DATA TERKINI DARIPADA FIREBASE
           sjamOdometers = list.sort((a, b) =>
-            (b.updatedAt || '').localeCompare(a.updatedAt || '')
+            (b.updatedAt || '').localeCompare(
+              a.updatedAt || ''
+            )
           );
 
+          // TANDA ODOMETER SUDAH BERSEDIA
           sjamOdometerCloudReady = true;
 
-          sjamRenderOdometers();
+          // KEMAS KINI PAPARAN ODOMETER
+          window.sjamRenderOdometers();
+
+          // KEMAS KINI SEJARAH GABUNGAN
+          window.sjamRenderCombinedRecords();
 
           console.log(
             'ODOMETER CLOUD SYNC SUCCESS:',
@@ -5862,7 +5969,12 @@ async function sjamStartOdometerCloud() {
 
         function (error) {
 
-          console.error('ODOMETER SYNC ERROR:', error);
+          sjamOdometerCloudReady = false;
+
+          console.error(
+            'ODOMETER REALTIME ERROR:',
+            error
+          );
 
           sjamNotify(
             'Gagal membaca Odometer: ' +
@@ -5875,7 +5987,19 @@ async function sjamStartOdometerCloud() {
 
   } catch (error) {
 
-    console.error('ODOMETER CLOUD START ERROR:', error);
+    sjamOdometerCloudReady = false;
+
+    console.error(
+      'ODOMETER CLOUD START ERROR:',
+      error
+    );
+
+    sjamNotify(
+      'Gagal memulakan Odometer: ' +
+      (error.code || error.message)
+    );
+
+    throw error;
 
   }
 
@@ -6241,6 +6365,456 @@ window.sjamRenderOdometers = function () {
 
 };
 
+
+/* ==========================================================
+   SEJARAH GABUNGAN CALL CARD & ODOMETER
+   ========================================================== */
+
+// BUKA / TUTUP PANEL SEJARAH
+window.sjamToggleCombinedRecords = function () {
+
+  const panel = document.getElementById(
+    'sjamCombinedRecordsPanel'
+  );
+
+  if (!panel) return;
+
+  panel.classList.toggle('sjam-extra-hidden');
+
+  if (!panel.classList.contains('sjam-extra-hidden')) {
+    window.sjamRenderCombinedRecords();
+  }
+
+};
+
+
+// PAPAR SEMUA REKOD DALAM SATU SENARAI
+
+window.sjamRenderCombinedRecords = function () {
+
+  const container = document.getElementById(
+    'sjamCombinedRecords'
+  );
+
+  if (!container) return;
+
+  const search = (
+    document.getElementById('sjamCombinedSearch')?.value || ''
+  ).toLowerCase().trim();
+
+  // Pastikan kedua-dua Firebase sudah selesai dibaca
+  
+if (!sjamCallCardCloudReady || !sjamOdometerCloudReady) {
+
+  container.innerHTML = `
+    <div class="sjam-extra-empty">
+
+      STATUS SAMBUNGAN FIREBASE
+
+      <br><br>
+
+      CALL CARD:
+      ${sjamCallCardCloudReady ? 'BERJAYA' : 'BELUM BERSEDIA'}
+
+      <br>
+
+      ODOMETER:
+      ${sjamOdometerCloudReady ? 'BERJAYA' : 'BELUM BERSEDIA'}
+
+      <br><br>
+
+      Sila semak sambungan Firebase.
+
+    </div>
+  `;
+
+  return;
+}
+
+  // Gabungkan rekod berdasarkan ID yang sama
+  const allIds = [
+    ...new Set([
+      ...sjamCallCards.map(record => record.id),
+      ...sjamOdometers.map(record => record.id)
+    ])
+  ];
+
+  const combined = allIds.map(id => {
+
+    const call = sjamCallCards.find(
+      record => record.id === id
+    );
+
+    const odo = sjamOdometers.find(
+      record => record.id === id
+    );
+
+    return {
+      id,
+      call,
+      odo,
+      updatedAt:
+        call?.updatedAt ||
+        odo?.updatedAt ||
+        ''
+    };
+
+  }).sort((a, b) =>
+    b.updatedAt.localeCompare(a.updatedAt)
+  );
+
+  // Fungsi carian
+  const filtered = combined.filter(item => {
+
+    const call = item.call || {};
+    const odo = item.odo || {};
+
+    const text = [
+      call.callCardNo,
+      call.location,
+      call.year,
+      call.month,
+      call.day,
+      call.bil,
+      call.vehicle,
+      call.team,
+      odo.callDate,
+      odo.start,
+      odo.sceneReading,
+      odo.destination,
+      odo.restart
+    ].join(' ').toLowerCase();
+
+    return text.includes(search);
+
+  });
+
+  if (!filtered.length) {
+
+    container.innerHTML = `
+      <div class="sjam-extra-empty">
+        Tiada rekod ditemui.
+      </div>
+    `;
+
+    return;
+  }
+
+  // Fungsi paparan nilai KM
+  function showKM(value) {
+
+    if (
+      value === undefined ||
+      value === null ||
+      value === ''
+    ) {
+      return '-';
+    }
+
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) {
+      return '-';
+    }
+
+    return sjamFormatKM(number) + ' KM';
+  }
+
+  // Paparkan semua rekod
+  container.innerHTML = filtered.map(item => {
+
+    const call = item.call || {};
+    const odo = item.odo || {};
+
+    const hasCall = !!item.call;
+    const hasOdo = !!item.odo;
+
+    // Status pasangan rekod
+    let status = '';
+
+    if (hasCall && hasOdo) {
+      status = 'LENGKAP';
+    } else {
+      status = 'TIDAK LENGKAP';
+    }
+
+    // Tarikh: utamakan Call Card, kemudian Odometer
+    let date = '-';
+
+    if (odo.callDate) {
+
+      date = odo.callDate;
+
+    } else if (call.year && call.month && call.day) {
+
+      date =
+        String(call.day).padStart(2, '0') + '/' +
+        String(call.month).padStart(2, '0') + '/' +
+        call.year;
+
+    }
+
+    const callNo = sjamEscape(
+      call.callCardNo || odo.callCardNo || '-'
+    );
+
+    const vehicle = sjamEscape(
+      call.vehicle || odo.vehicle || '-'
+    );
+
+    const statusColor = hasCall && hasOdo
+      ? '#E4EFE9'
+      : '#FDF6E7';
+
+    const statusTextColor = hasCall && hasOdo
+      ? '#436B58'
+      : '#98640B';
+
+    return `
+
+      <div class="sjam-extra-record">
+
+        <div class="sjam-extra-record-title">
+          CALL CARD NO: ${callNo}
+        </div>
+
+        <div style="
+          display:inline-block;
+          background:${statusColor};
+          color:${statusTextColor};
+          padding:4px 10px;
+          border-radius:20px;
+          font-size:0.75rem;
+          font-weight:800;
+          margin-bottom:10px;
+        ">
+          ${status}
+        </div>
+
+        <div class="sjam-extra-record-info">
+
+          TARIKH: ${sjamEscape(date)}<br>
+
+          KOD LOKASI:
+          ${sjamEscape(call.location || '-')}<br>
+
+          BIL:
+          ${sjamEscape(call.bil || '-')}<br>
+
+          AMBULANS:
+          ${vehicle}<br>
+
+          TEAM TYPE:
+          ${sjamEscape(call.team || '-')}<br>
+
+          <hr style="margin:10px 0;">
+
+          DISTANCE TO SCENE:
+          ${showKM(odo.distanceScene)}<br>
+
+          DISTANCE TO HOSPITAL:
+          ${showKM(odo.distanceHospital)}<br>
+
+          CYCLE DISTANCE:
+          <strong>${showKM(odo.cycleDistance)}</strong>
+
+        </div>
+
+        
+<div class="sjam-extra-actions">
+
+  <button type="button"
+    class="btn btn-secondary btn-sm"
+    onclick="sjamViewCombinedRecord('${sjamEscape(item.id)}')">
+    VIEW
+  </button>
+
+  <button type="button"
+    class="btn btn-primary btn-sm"
+    onclick="sjamEditCombinedRecord('${sjamEscape(item.id)}')">
+    EDIT
+  </button>
+
+  <button type="button"
+    class="btn btn-danger btn-sm"
+    onclick="sjamDeleteCombinedRecord('${sjamEscape(item.id)}')">
+    PADAM
+  </button>
+
+</div>
+
+      </div>
+
+    `;
+
+  }).join('');
+
+};
+
+
+// PAPARAN PENUH REKOD GABUNGAN
+window.sjamViewCombinedRecord = function (id) {
+
+  const call = sjamCallCards.find(
+    item => item.id === id
+  );
+
+  const odo = sjamOdometers.find(
+    item => item.id === id
+  );
+
+  if (!call && !odo) return;
+
+  const details = [
+
+    'SJAM AMBULANS HOTSPOT 999',
+    'SEJARAH GABUNGAN CALL CARD & ODOMETER',
+    '------------------------------------',
+
+    'CALL CARD NO: ' +
+      (call?.callCardNo || odo?.callCardNo || '-'),
+
+    'KOD LOKASI: ' +
+      (call?.location || '-'),
+
+    'TARIKH: ' +
+      (odo?.callDate || '-'),
+
+    'NO. AMBULANS: ' +
+      (call?.vehicle || odo?.vehicle || '-'),
+
+    'TEAM TYPE: ' +
+      (call?.team || '-'),
+
+    '------------------------------------',
+
+    'ODOMETER',
+
+    'A. START: ' + (odo?.start ?? '-') + ' KM',
+
+    'B. SCENE: ' + (odo?.sceneReading ?? '-') + ' KM',
+
+    'C. DESTINATION: ' + (odo?.destination ?? '-') + ' KM',
+
+    'D. RESTART: ' + (odo?.restart ?? '-') + ' KM',
+
+    '------------------------------------',
+
+    'DISTANCE TO SCENE: ' +
+      (odo?.distanceScene ?? '-') + ' KM',
+
+    'DISTANCE TO HOSPITAL: ' +
+      (odo?.distanceHospital ?? '-') + ' KM',
+
+    'CYCLE DISTANCE: ' +
+      (odo?.cycleDistance ?? '-') + ' KM',
+
+    'KATEGORI: ' +
+      (odo?.category || '-')
+
+  ].join('\n');
+
+  window.alert(details);
+
+};
+
+
+// EDIT CALL CARD DAN ODOMETER SERENTAK
+window.sjamEditCombinedRecord = function (id) {
+
+  const call = sjamCallCards.find(
+    item => item.id === id
+  );
+
+  const odo = sjamOdometers.find(
+    item => item.id === id
+  );
+
+  if (call) {
+
+    window.sjamEditCallCard(id);
+
+  } else if (odo) {
+
+    window.sjamEditOdometer(id);
+
+  } else {
+
+    sjamNotify('Rekod tidak dijumpai.');
+    return;
+
+  }
+
+  document.getElementById(
+    'sjamCombinedRecordsPanel'
+  ).classList.add('sjam-extra-hidden');
+
+};
+
+
+/* ==========================================================
+   PADAM GABUNGAN CALL CARD & ODOMETER
+   ========================================================== */
+
+window.sjamDeleteCombinedRecord = async function (id) {
+
+  const call = sjamCallCards.find(
+    item => item.id === id
+  );
+
+  const odo = sjamOdometers.find(
+    item => item.id === id
+  );
+
+  if (!call && !odo) {
+    sjamNotify('Rekod tidak dijumpai.');
+    return;
+  }
+
+  const callNo =
+    call?.callCardNo ||
+    odo?.callCardNo ||
+    '-';
+
+  const confirmed = confirm(
+    'ANDA PASTI MAHU PADAM REKOD INI?\n\n' +
+    'CALL CARD NO: ' + callNo +
+    '\n\n' +
+    'Kedua-dua rekod Call Card dan Odometer akan dipadam.'
+  );
+
+  if (!confirmed) return;
+
+  try {
+
+    await window.sjamFirebase.deletePair(id);
+
+    sjamNotify(
+      'Call Card dan Odometer berjaya dipadam.'
+    );
+
+    console.log(
+      'COMBINED RECORD DELETE SUCCESS:',
+      id
+    );
+
+  } catch (error) {
+
+    console.error(
+      'COMBINED DELETE ERROR:',
+      error
+    );
+
+    sjamNotify(
+      'Gagal memadam rekod: ' +
+      (error.code || error.message)
+    );
+
+  }
+
+};
+
+
   /* ==========================================================
      12. ODOMETER - VIEW DETAIL
      ========================================================== */
@@ -6351,13 +6925,14 @@ window.sjamEditOdometer = function (id) {
 
   window.sjamCalculateOdometer();
 
-  document.getElementById(
-    'sjamCallCardRecordsPanel'
-  ).classList.add('sjam-extra-hidden');
+  
+const combinedPanel = document.getElementById(
+  'sjamCombinedRecordsPanel'
+);
 
-  document.getElementById(
-    'sjamOdometerRecordsPanel'
-  ).classList.add('sjam-extra-hidden');
+if (combinedPanel) {
+  combinedPanel.classList.add('sjam-extra-hidden');
+}
 
   document.getElementById('sjamOdoA')
     .scrollIntoView({
@@ -6580,6 +7155,45 @@ if ("serviceWorker" in navigator) {
   }, true);
 
   console.log('SJAM AUTO UPPERCASE AKTIF');
+
+})();
+</script>
+
+<!-- =========================================
+     SJAM AUTO-FILL CALL CARD NUMBER
+     CALL CARD MODULE -> AMBULANCE CASE FORM
+     ========================================= -->
+
+<script>
+(function () {
+  'use strict';
+
+  const source = document.getElementById(
+    'sjamCallCardNo'
+  );
+
+  const target = document.getElementById(
+    'callCardNo'
+  );
+
+  if (!source || !target) {
+    console.error('SJAM AUTO-FILL: Input tidak dijumpai.');
+    return;
+  }
+
+  // SALIN CALL CARD NO SECARA AUTOMATIK
+  source.addEventListener('input', function () {
+
+    target.value = source.value;
+
+    // Maklumkan sistem jika ada fungsi lain mendengar perubahan
+    target.dispatchEvent(
+      new Event('input', { bubbles: true })
+    );
+
+  });
+
+  console.log('SJAM AUTO-FILL CALL CARD AKTIF.');
 
 })();
 </script>
