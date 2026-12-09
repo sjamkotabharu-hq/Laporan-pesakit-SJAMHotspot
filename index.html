@@ -727,20 +727,20 @@ textarea {
 /* ==========================================================================
        PRINT STYLESHEET (CETAKAN REKOD RASMI)
        ========================================================================== */
-    
+
 /* =====================================================
    PRINT STYLESHEET - LAPORAN PDF RASMI
    ===================================================== */
 
 @media print {
 
-  /* Tetapan kertas A4 */
+/* Tetapan kertas A4 */
   @page {
     size: A4;
     margin: 12mm;
   }
 
-  html,
+html,
   body {
     width: 100% !important;
     height: auto !important;
@@ -748,65 +748,65 @@ textarea {
     background: #FFFFFF !important;
   }
 
-  /* Sembunyikan keseluruhan aplikasi */
+/* Sembunyikan keseluruhan aplikasi */
   body > * {
     display: none !important;
   }
 
-  /* Paparkan kawasan laporan sahaja */
+/* Paparkan kawasan laporan sahaja */
   body > #printArea {
     display: block !important;
     position: static !important;
 
-    width: 100% !important;
+width: 100% !important;
     height: auto !important;
 
-    margin: 0 !important;
+margin: 0 !important;
     padding: 0 !important;
 
-    background: #FFFFFF !important;
+background: #FFFFFF !important;
     color: #000000 !important;
 
-    font-family: Arial, sans-serif !important;
+font-family: Arial, sans-serif !important;
     font-size: 10pt !important;
 
-    white-space: normal !important;
+white-space: normal !important;
     overflow: visible !important;
   }
 
-  /* Pastikan kandungan laporan kelihatan */
+/* Pastikan kandungan laporan kelihatan */
   #printArea,
   #printArea * {
     visibility: visible !important;
   }
 
-  /* Tetapan jadual laporan */
+/* Tetapan jadual laporan */
   #printArea table {
     display: table !important;
     width: 100% !important;
     border-collapse: collapse !important;
   }
 
-  #printArea thead {
+#printArea thead {
     display: table-header-group !important;
   }
 
-  #printArea tbody {
+#printArea tbody {
     display: table-row-group !important;
   }
 
-  #printArea tr {
+#printArea tr {
     display: table-row !important;
   }
 
-  #printArea th,
+#printArea th,
   #printArea td {
     display: table-cell !important;
     border: 1px solid #CBD5E1 !important;
     padding: 8px !important;
   }
 
-  /* Elakkan bahagian laporan terputus */
+/* Elakkan bahagian laporan terputus */
   #printArea h2,
   #printArea h3,
   #printArea table,
@@ -816,7 +816,6 @@ textarea {
   }
 
 }
-
 
 /* =========================================================
    SJAM CALL CARD & ODOMETER MODULE
@@ -1042,11 +1041,11 @@ textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .sjam-extra-grid-3 {
+.sjam-extra-grid-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .sjam-extra-card {
+.sjam-extra-card {
     padding: 20px;
   }
 }
@@ -1056,11 +1055,11 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .sjam-extra-actions {
+.sjam-extra-actions {
     flex-direction: column;
   }
 
-  .sjam-extra-actions .btn {
+.sjam-extra-actions .btn {
     width: 100%;
   }
 }
@@ -1075,23 +1074,7 @@ textarea {
   width: 100%;
 }
 
-
-/* =====================================================
-   GABUNGAN VISUAL CALL CARD + ODOMETER
-   SATU KAD UTAMA
-   ===================================================== */
-
-.sjam-extra-module > .sjam-extra-card {
-  width: 100%;
-  margin: 20px 0;
-  border: 1px solid #CBD5E1;
-  border-radius: 16px;
-  background: #FFFFFF;
-  box-shadow: 0 2px 6px rgba(30, 41, 59, 0.05);
-  overflow: hidden;
-}
-
-  </style>
+</style>
 </head>
 <body>
 
@@ -1172,30 +1155,28 @@ textarea {
         </div>
       </div>
 
-
 <!-- ==================================================
      STATISTIK ZON & ANALISIS KES AMBULANS
      ================================================== -->
 
 <div class="card">
 
-  <div class="card-header">
+<div class="card-header">
 
-    <h2 class="card-title">
+<h2 class="card-title">
       STATISTIK ZON & ANALISIS KES
     </h2>
 
-    <span class="badge" id="zoneStatsMonth">
+<span class="badge" id="zoneStatsMonth">
       Bulan Semasa
     </span>
 
-  </div>
+</div>
 
-  
-  <!-- GRID 6 KATEGORI -->
+<!-- GRID 6 KATEGORI -->
   <div class="stats-grid">
 
-  <!-- RED ZONE -->
+<!-- RED ZONE -->
   <div class="stat-box"
     style="background-color:#FCE7E7; border-color:#E8BABA;">
     <div class="stat-number"
@@ -1203,7 +1184,7 @@ textarea {
     <div class="stat-label">RED ZONE</div>
   </div>
 
-  <!-- YELLOW ZONE -->
+<!-- YELLOW ZONE -->
   <div class="stat-box"
     style="background-color:#FFF1D6; border-color:#E8D09A;">
     <div class="stat-number"
@@ -1211,7 +1192,7 @@ textarea {
     <div class="stat-label">YELLOW ZONE</div>
   </div>
 
-  <!-- GREEN ZONE -->
+<!-- GREEN ZONE -->
   <div class="stat-box"
     style="background-color:#E0F1E5; border-color:#B7D8C0;">
     <div class="stat-number"
@@ -1219,7 +1200,7 @@ textarea {
     <div class="stat-label">GREEN ZONE</div>
   </div>
 
-  <!-- STANDDOWN -->
+<!-- STANDDOWN -->
   <div class="stat-box"
     style="background-color:#E8EAF0; border-color:#C8CDD8;">
     <div class="stat-number"
@@ -1227,7 +1208,7 @@ textarea {
     <div class="stat-label">STANDDOWN</div>
   </div>
 
-  <!-- ASTHMA BAY -->
+<!-- ASTHMA BAY -->
   <div class="stat-box"
     style="background-color:#EEE8FA; border-color:#D1C4E9;">
     <div class="stat-number"
@@ -1235,7 +1216,7 @@ textarea {
     <div class="stat-label">ASTHMA BAY</div>
   </div>
 
-   <!-- ORTHO BAY -->
+<!-- ORTHO BAY -->
   <div class="stat-box"
     style="background-color:#DDF3F0; border-color:#A9DCD5;">
     <div class="stat-number"
@@ -1243,8 +1224,15 @@ textarea {
     <div class="stat-label">ORTHO BAY</div>
   </div>
 
-</div>
+<!-- LABOUR ROOM / PAC -->
+  <div class="stat-box"
+    style="background-color:#FCE8EF; border-color:#E7B8CA;">
+    <div class="stat-number"
+      id="statLabourRoomPAC" style="color:#A04468;">0</div>
+    <div class="stat-label">LABOUR ROOM / PAC</div>
+  </div>
 
+</div>
   <!-- JUMLAH KESELURUHAN -->
   <div style="
     background-color:var(--pastel-blue);
@@ -1255,18 +1243,18 @@ textarea {
     margin-top:12px;
   ">
 
-    <div class="stat-label">
-      JUMLAH KESELURUHAN 6 KATEGORI   
+<div class="stat-label">
+      JUMLAH KESELURUHAN 7 KATEGORI   
  </div>
 
-    <div class="stat-number"
+<div class="stat-number"
       id="statZoneTotal">
       0
     </div>
 
-  </div>
+</div>
 
-  <p style="
+<p style="
     font-size:0.78rem;
     color:var(--text-muted);
     margin-top:10px;
@@ -1279,72 +1267,68 @@ textarea {
 
 <!-- TAMAT STATISTIK ZON -->
 
-
 <!-- ==================================================
      ANALISIS GRAF ZON AMBULANS
      ================================================== -->
 
 <div class="card">
 
-  <div class="card-header">
+<div class="card-header">
 
-    <h2 class="card-title">
+<h2 class="card-title">
       GRAF & ANALISIS OPERASI
     </h2>
 
-  </div>
+</div>
 
-  <!-- PILIH BULAN ANALISIS -->
+<!-- PILIH BULAN ANALISIS -->
   <div class="form-group" style="margin-bottom:18px;">
 
-    <label for="dashboardStatsMonth">
+<label for="dashboardStatsMonth">
       PILIH BULAN ANALISIS:
     </label>
 
-    <select
+<select
       id="dashboardStatsMonth"
       onchange="updateDashboard()">
     </select>
 
-    <small style="color:var(--text-muted);">
+<small style="color:var(--text-muted);">
       Pilih bulan untuk melihat statistik dan graf.
     </small>
 
-  </div>
+</div>
 
-
-  <!-- GRAF PERBANDINGAN -->
+<!-- GRAF PERBANDINGAN -->
   <div style="margin-bottom:24px;">
 
-    <h3 style="font-size:0.95rem;margin-bottom:12px;">
+<h3 style="font-size:0.95rem;margin-bottom:12px;">
       1. GRAF PERBANDINGAN ZON
     </h3>
 
-    <div id="chartZoneComparison"></div>
+<div id="chartZoneComparison"></div>
 
-  </div>
+</div>
 
-
-  <!-- GRAF PERATUSAN -->
+<!-- GRAF PERATUSAN -->
   <div style="margin-bottom:24px;">
 
-    <h3 style="font-size:0.95rem;margin-bottom:12px;">
+<h3 style="font-size:0.95rem;margin-bottom:12px;">
       2. PERATUSAN MENGIKUT ZON
     </h3>
 
-    <div id="chartZonePercentage"></div>
+<div id="chartZonePercentage"></div>
 
-  </div>
+</div>
 
-
-  <!-- GRAF TREND BULANAN -->
+<!-- GRAF TREND BULANAN -->
   <div>
 
-    <h3 style="font-size:0.95rem;margin-bottom:12px;">
+<h3 style="font-size:0.95rem;margin-bottom:12px;">
       3. TREND OPERASI BULANAN
     </h3>
 
-    <p style="
+<p style="
       font-size:0.8rem;
       color:var(--text-muted);
       margin-bottom:12px;
@@ -1352,12 +1336,10 @@ textarea {
       Perbandingan jumlah kes bagi enam bulan terkini.
     </p>
 
-    
 <div id="chartMonthlyTrend"></div>
 
-  </div>
+</div>
 
-  
 <!-- ==================================================
      PENGURUSAN EKSPORT LAPORAN BULANAN & TAHUNAN
      ================================================== -->
@@ -1368,50 +1350,50 @@ textarea {
   padding-top:18px;
 ">
 
-  <h3 style="margin-bottom:12px;font-size:1rem;">
+<h3 style="margin-bottom:12px;font-size:1rem;">
     EKSPORT LAPORAN STATISTIK
   </h3>
 
-  <!-- LAPORAN BULANAN -->
+<!-- LAPORAN BULANAN -->
   <div class="form-group" style="margin-bottom:16px;">
 
-    <label for="dashboardStatsMonth">
+<label for="dashboardStatsMonth">
       LAPORAN BULANAN:
     </label>
 
-    <button
+<button
       type="button"
       class="btn btn-primary btn-block"
       onclick="printMonthlyZoneReport()">
 
-      JANA LAPORAN BULANAN (PDF)
+JANA LAPORAN BULANAN (PDF)
 
-    </button>
+</button>
 
-  </div>
+</div>
 
-  <!-- LAPORAN TAHUNAN -->
+<!-- LAPORAN TAHUNAN -->
   <div class="form-group">
 
-    <label for="dashboardStatsYear">
+<label for="dashboardStatsYear">
       PILIH TAHUN LAPORAN:
     </label>
 
-    <select id="dashboardStatsYear">
+<select id="dashboardStatsYear">
     </select>
 
-    <button
+<button
       type="button"
       class="btn btn-sage btn-block"
       onclick="printAnnualZoneReport()">
 
-      JANA LAPORAN TAHUNAN (PDF)
+JANA LAPORAN TAHUNAN (PDF)
 
-    </button>
+</button>
 
-  </div>
+</div>
 
-  <p style="
+<p style="
     font-size:0.78rem;
     color:var(--text-muted);
     text-align:center;
@@ -1419,7 +1401,7 @@ textarea {
   ">
     Semua laporan mengandungi statistik RED ZONE,
 YELLOW ZONE, GREEN ZONE, STANDDOWN,
-ASTHMA BAY dan ORTHO BAY.
+ASTHMA BAY, ORTHO BAY dan LABOUR ROOM / PAC.
   </p>
 
 </div>
@@ -1448,8 +1430,6 @@ ASTHMA BAY dan ORTHO BAY.
       </div>
     </section>
 
-
-
 <!-- ======================================================================
          PAPARAN 2: BORANG REKOD AMBULANS (ADD / EDIT RECORD)
          ====================================================================== -->
@@ -1461,35 +1441,32 @@ ASTHMA BAY dan ORTHO BAY.
 
 <div class="sjam-extra-module">
 
-  <div class="sjam-extra-card">
+<div class="sjam-extra-card">
 
-    <div class="sjam-extra-header">
+<div class="sjam-extra-header">
       <div>
-        
-<h2 class="sjam-extra-title">
-  🚑 PENGURUSAN CALL CARD & ODOMETER
-</h2>
-
-<p class="sjam-extra-subtitle">
-  Rekod maklumat panggilan dan jarak perjalanan ambulans
-</p>
-
+        <h2 class="sjam-extra-title">
+          📋 PENGURUSAN CALL CARD
+        </h2>
+        <p class="sjam-extra-subtitle">
+          Rekod maklumat Call Card Ambulans
+        </p>
       </div>
-      <span class="badge">FIREBASE CLOUD</span>
+      <span class="badge">LOCAL STORAGE</span>
     </div>
 
-    <input type="hidden" id="sjamCallEditId">
+<input type="hidden" id="sjamCallEditId">
 
-    <!-- MAKLUMAT CALL CARD -->
+<!-- MAKLUMAT CALL CARD -->
     <div class="sjam-extra-section">
 
-      <div class="sjam-extra-section-title">
+<div class="sjam-extra-section-title">
         MAKLUMAT CALL CARD
       </div>
 
-      <div class="sjam-extra-grid">
+<div class="sjam-extra-grid">
 
-        <div class="sjam-extra-field">
+<div class="sjam-extra-field">
   <label for="sjamCallLocation">KOD LOKASI</label>
   <input type="text"
     id="sjamCallLocation"
@@ -1498,103 +1475,147 @@ ASTHMA BAY dan ORTHO BAY.
     style="background:#E4EFE9; font-weight:700; color:#436B58;">
 </div>
 
-        <div class="sjam-extra-field">
+<div class="sjam-extra-field">
   <label for="sjamCallDate">TARIKH</label>
   <input type="date"
     id="sjamCallDate">
 </div>
 
-        <div class="sjam-extra-field">
+<div class="sjam-extra-field">
           <label for="sjamCallBil">BIL.</label>
           <input type="number" id="sjamCallBil"
             min="1" placeholder="Bilangan Kes Harini">
         </div>
 
-        <div class="sjam-extra-field">
+<div class="sjam-extra-field">
           <label for="sjamCallCardNo">CALL CARD NO.</label>
           <input type="text" id="sjamCallCardNo"
             placeholder="Masukkan Call Card No.">
         </div>
 
-        <div class="sjam-extra-field">
+<div class="sjam-extra-field">
           <label for="sjamCallVehicle">NO. KENDERAAN AMBULANS</label>
           <input type="text" id="sjamCallVehicle"
             placeholder="Contoh: VEM 1911">
         </div>
 
-        
+</div>
 
-      </div>
+<div style="margin-top:16px;">
 
-      <div style="margin-top:16px;">
+<label>AMB. TEAM TYPE</label>
 
-        <label>AMB. TEAM TYPE</label>
-
-        <div class="sjam-extra-radio-group"
+<div class="sjam-extra-radio-group"
           style="margin-top:10px;">
 
-          <label class="sjam-extra-radio">
+<label class="sjam-extra-radio">
             <input type="radio"
               name="sjamCallTeamType"
               value="Spc">
             Spc
           </label>
 
-          <label class="sjam-extra-radio">
+<label class="sjam-extra-radio">
             <input type="radio"
               name="sjamCallTeamType"
               value="Adv">
             Adv
           </label>
 
-          <label class="sjam-extra-radio">
+<label class="sjam-extra-radio">
             <input type="radio"
               name="sjamCallTeamType"
               value="Bas">
             Bas
           </label>
 
+</div>
+
+</div>
+
+</div>
+
+<!-- TINDAKAN CALL CARD -->
+
+<div class="sjam-extra-actions">
+
+<button type="button"
+        class="btn btn-secondary"
+        onclick="sjamResetCallCard()">
+        Kosongkan
+      </button>
+
+<button type="button"
+        class="btn btn-sage"
+        onclick="sjamToggleCallCardRecords()">
+        SEJARAH REKOD
+      </button>
+
+</div>
+    <!-- SENARAI CALL CARD -->
+    <div id="sjamCallCardRecordsPanel"
+      class="sjam-extra-section sjam-extra-hidden"
+      style="margin-top:18px;">
+
+<div class="sjam-extra-section-title">
+        SENARAI CALL CARD DISIMPAN
+      </div>
+
+<div class="sjam-extra-field">
+        <label for="sjamCallCardSearch">
+          Cari Call Card
+        </label>
+        <input type="text"
+          id="sjamCallCardSearch"
+          placeholder="Cari nombor Call Card..."
+          oninput="sjamRenderCallCards()">
+      </div>
+
+<div id="sjamCallCardRecords"
+        style="margin-top:14px;">
+
+<div class="sjam-extra-empty">
+          Belum ada rekod Call Card.
         </div>
 
-      </div>
+</div>
 
-    </div>
+</div>
 
-      
-    
-  <!-- =========================================================
+</div>
+
+<!-- =========================================================
        MODUL KHAS 2: AMBULANCE ODOMETER
-       DIGABUNGKAN DALAM KAD CALL CARD
+       LOCALSTORAGE - KIRAAN AUTOMATIK
        ========================================================= -->
 
-    <div class="sjam-extra-header">
-          <div>
-        
-<h2 class="sjam-extra-title">
-  2. MAKLUMAT ODOMETER (KM)
-</h2>
+<div class="sjam-extra-card">
 
-<p class="sjam-extra-subtitle">
-  Masukkan bacaan perjalanan ambulans untuk pengiraan automatik
-</p>
-
+<div class="sjam-extra-header">
+      <div>
+        <h2 class="sjam-extra-title">
+          🚑 AMBULANCE ODOMETER (KM)
+        </h2>
+        <p class="sjam-extra-subtitle">
+          Rekod jarak perjalanan ambulans
+        </p>
       </div>
 
-      <span class="badge">AUTO CALCULATION</span>
+<span class="badge">AUTO CALCULATION</span>
     </div>
 
-    <input type="hidden" id="sjamOdometerEditId">
+<input type="hidden" id="sjamOdometerEditId">
 
-    <!-- INPUT ODOMETER -->
+<!-- INPUT ODOMETER -->
     <div class="sjam-extra-section">
 
-      <div class="sjam-extra-section-title">
+<div class="sjam-extra-section-title">
         MASUKKAN BACAAN ODOMETER (NOMBOR 3 ANGKA TERAKHIR)
       </div>
 
-      <div class="sjam-extra-grid sjam-odometer-pair-grid">
+<div class="sjam-extra-grid sjam-odometer-pair-grid">
 
-        <div class="sjam-extra-field">
+<div class="sjam-extra-field">
           <label for="sjamOdoA">
             A. START (KM)
           </label>
@@ -1606,7 +1627,7 @@ ASTHMA BAY dan ORTHO BAY.
             oninput="sjamCalculateOdometer()">
         </div>
 
-        <div class="sjam-extra-field">
+<div class="sjam-extra-field">
           <label for="sjamOdoB">
             B. SCENE (KM)
           </label>
@@ -1618,7 +1639,7 @@ ASTHMA BAY dan ORTHO BAY.
             oninput="sjamCalculateOdometer()">
         </div>
 
-        <div class="sjam-extra-field">
+<div class="sjam-extra-field">
           <label for="sjamOdoC">
             C. DESTINATION (KM)
           </label>
@@ -1630,7 +1651,7 @@ ASTHMA BAY dan ORTHO BAY.
             oninput="sjamCalculateOdometer()">
         </div>
 
-        <div class="sjam-extra-field">
+<div class="sjam-extra-field">
           <label for="sjamOdoD">
             D. RESTART (KM)
           </label>
@@ -1642,67 +1663,67 @@ ASTHMA BAY dan ORTHO BAY.
             oninput="sjamCalculateOdometer()">
         </div>
 
-      </div>
+</div>
 
-    </div>
+</div>
 
-    <!-- HASIL KIRAAN AUTOMATIK -->
+<!-- HASIL KIRAAN AUTOMATIK -->
     <div class="sjam-extra-results">
 
-      <div class="sjam-extra-section-title">
+<div class="sjam-extra-section-title">
         PENGIRAAN JARAK AUTOMATIK
       </div>
 
-      <div class="sjam-extra-result-row">
+<div class="sjam-extra-result-row">
         <span>Distance to Scene (B-A)</span>
         <span class="sjam-extra-result-value"
           id="sjamOdoDistanceScene">- KM</span>
       </div>
 
-      <div class="sjam-extra-result-row">
+<div class="sjam-extra-result-row">
         <span>Distance to Hospital (C-B)</span>
         <span class="sjam-extra-result-value"
           id="sjamOdoDistanceHospital">- KM</span>
       </div>
 
-      <div class="sjam-extra-result-row">
+<div class="sjam-extra-result-row">
         <strong>Cycle Distance (D-A)</strong>
         <strong class="sjam-extra-result-value"
           id="sjamOdoCycleDistance">- KM</strong>
       </div>
 
-    </div>
+</div>
 
-    <!-- KATEGORI JARAK AUTOMATIK -->
+<!-- KATEGORI JARAK AUTOMATIK -->
     <div class="sjam-extra-section">
 
-      <div class="sjam-extra-section-title">
+<div class="sjam-extra-section-title">
         KATEGORI DISTANCE TO SCENE (B-A)
       </div>
 
-      <div class="sjam-extra-category">
+<div class="sjam-extra-category">
 
-        <div class="sjam-extra-category-item"
+<div class="sjam-extra-category-item"
           id="sjamOdoCategoryBelow">
-          &lt;5 KM
+          <5 KM
           <div>○</div>
         </div>
 
-        <div class="sjam-extra-category-item"
+<div class="sjam-extra-category-item"
           id="sjamOdoCategoryMiddle">
           5-10 KM
           <div>○</div>
         </div>
 
-        <div class="sjam-extra-category-item"
+<div class="sjam-extra-category-item"
           id="sjamOdoCategoryAbove">
-          &gt;10 KM
+          >10 KM
           <div>○</div>
         </div>
 
-      </div>
+</div>
 
-      <p style="
+<p style="
         font-size:0.78rem;
         color:#64748B;
         margin-top:12px;
@@ -1711,103 +1732,89 @@ ASTHMA BAY dan ORTHO BAY.
 berdasarkan Distance to Scene (B-A).
       </p>
 
-    </div>
+</div>
 
-       <!-- TINDAKAN ODOMETER -->
+<!-- TINDAKAN ODOMETER -->
 
-    <div class="sjam-extra-actions">
+<div class="sjam-extra-actions">
 
-      <button type="button"
+<button type="button"
         class="btn btn-secondary"
         onclick="sjamResetOdometer()">
         Kosongkan
       </button>
 
-      
-    </div>
+<button type="button"
+        class="btn btn-sage"
+        onclick="sjamToggleOdometerRecords()">
+        SEJARAH REKOD
+      </button>
+
+</div>
    <!-- SIMPAN CALL CARD + ODOMETER SEKALI GUS -->
 
-    <div style="margin-top:18px;">
+<div style="margin-top:18px;">
 
-      <button
+<button
         type="button"
         id="sjamSaveAllRecordsBtn"
         class="btn btn-primary btn-block"
         onclick="sjamSaveAllRecords()">
 
-        SIMPAN SEMUA REKOD
+SIMPAN SEMUA REKOD
 
-      </button>
+</button>
 
-      <p style="
+<p style="
         text-align:center;
         font-size:0.78rem;
         color:#64748B;
         margin-top:8px;
       ">
 
-        Call Card dan Odometer akan disimpan
+Call Card dan Odometer akan disimpan
         bersama menggunakan satu tindakan.
 
-      </p>
+</p>
 
-    </div>
+</div>
+    <!-- SENARAI ODOMETER -->
+    <div id="sjamOdometerRecordsPanel"
+      class="sjam-extra-section sjam-extra-hidden"
+      style="margin-top:18px;">
 
-<div class="sjam-extra-actions">
+<div class="sjam-extra-section-title">
+        SENARAI ODOMETER DISIMPAN
+      </div>
 
-  <button type="button"
-    class="btn btn-sage btn-block"
-    onclick="sjamToggleCombinedRecords()">
+<div class="sjam-extra-field">
+        <label for="sjamOdometerSearch">
+          Cari Rekod Odometer
+        </label>
+        <input type="text"
+          id="sjamOdometerSearch"
+          placeholder="Cari rekod..."
+          oninput="sjamRenderOdometers()">
+      </div>
 
-    SEJARAH SEMUA REKOD
+<div id="sjamOdometerRecords"
+        style="margin-top:14px;">
 
-  </button>
+<div class="sjam-extra-empty">
+          Belum ada rekod odometer.
+        </div>
 
 </div>
 
-    <!-- SEJARAH GABUNGAN CALL CARD & ODOMETER -->
-
-<div id="sjamCombinedRecordsPanel"
-  class="sjam-extra-section sjam-extra-hidden"
-  style="margin-top:18px;">
-
-  <div class="sjam-extra-section-title">
-    SEJARAH SEMUA REKOD AMBULANS
-  </div>
-
-  <div class="sjam-extra-field">
-
-    <label for="sjamCombinedSearch">
-      CARI REKOD
-    </label>
-
-    <input type="text"
-      id="sjamCombinedSearch"
-      placeholder="Cari Call Card No, tarikh atau ambulans..."
-      oninput="sjamRenderCombinedRecords()">
-
-  </div>
-
-  <div id="sjamCombinedRecords"
-    style="margin-top:14px;">
-
-    <div class="sjam-extra-empty">
-      Sedang mendapatkan rekod...
-    </div>
-
-  </div>
+</div>
 
 </div>
 
-<!-- TAMAT SEJARAH GABUNGAN --> 
+</div>
 
 <!-- TAMAT MODUL CALL CARD & ODOMETER -->
 
-</div>
-
-</div>
-
-      <form id="ambulanceForm" onsubmit="saveRecord(event)">
+<form id="ambulanceForm" onsubmit="saveRecord(event)">
         <input type="hidden" id="editRecordId" value="">
 
 <div class="card">
@@ -1833,7 +1840,7 @@ berdasarkan Distance to Scene (B-A).
     INFORM FROM MECC/NG 999:
   </label>
 
-  <textarea
+<textarea
     id="informFromMecc"
     placeholder="MASUKKAN MAKLUMAT DARIPADA MECC / NG 999">
   </textarea>
@@ -2063,7 +2070,6 @@ berdasarkan Distance to Scene (B-A).
     </h2>
   </div>
 
-
 <div class="pe-grid">
 
 <!-- GENERAL CONDITION - KOTAK BAHARU -->
@@ -2082,7 +2088,6 @@ berdasarkan Distance to Scene (B-A).
   <label for="peHead">Head -</label>
   <textarea id="peHead"></textarea>
 </div>
-
 
 <div class="pe-item form-group">
       <label for="peNeck">Neck -</label>
@@ -2149,21 +2154,24 @@ berdasarkan Distance to Scene (B-A).
             </div>
             <div class="form-group">
               <label for="zone">ZONE -</label>
-              
+
 <select id="zone">
   <option value="">-- Pilih Zon --</option>
 
-  <option value="RED ZONE">RED ZONE</option>
+<option value="RED ZONE">RED ZONE</option>
 
-  <option value="YELLOW ZONE">YELLOW ZONE</option>
+<option value="YELLOW ZONE">YELLOW ZONE</option>
 
-  <option value="GREEN ZONE">GREEN ZONE</option>
+<option value="GREEN ZONE">GREEN ZONE</option>
 
-  <option value="STANDDOWN">STANDDOWN</option>
+<option value="STANDDOWN">STANDDOWN</option>
 
-  <option value="ASTHMA BAY">ASTHMA BAY</option>
+<option value="ASTHMA BAY">ASTHMA BAY</option>
 
-  <option value="ORTHO BAY">ORTHO BAY</option>
+<option value="ORTHO BAY">ORTHO BAY</option>
+
+<option value="LABOUR ROOM / PAC">LABOUR ROOM / PAC</option>
+
 </select>         
    </div>
           </div>
@@ -2190,18 +2198,17 @@ berdasarkan Distance to Scene (B-A).
           <span class="badge" id="totalSavedBadge">0 Rekod</span>
         </div>
 
-
 <!-- PILIH BULAN REKOD -->
 <div class="form-group" style="margin-bottom: 16px;">
 
-  <label for="monthFilter">
+<label for="monthFilter">
     PILIH BULAN REKOD:
   </label>
 
-  <select id="monthFilter" onchange="renderRecordsList()">
+<select id="monthFilter" onchange="renderRecordsList()">
   </select>
 
-  <small style="color: var(--text-muted);">
+<small style="color: var(--text-muted);">
     Pilih bulan untuk melihat semua sejarah kes ambulans.
   </small>
 
@@ -2210,12 +2217,12 @@ berdasarkan Distance to Scene (B-A).
 <!-- CARIAN REKOD -->
 <div class="search-box">
 
-  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
     <circle cx="11" cy="11" r="8"></circle>
     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
   </svg>
 
-  <input
+<input
     type="text"
     id="searchInput"
     placeholder="Cari CALL CARD NO atau TARIKH (YYYY-MM-DD)..."
@@ -2223,7 +2230,6 @@ berdasarkan Distance to Scene (B-A).
   >
 
 </div>
-
 
 <div id="recordsListContainer"></div>
       </div>
@@ -2554,105 +2560,16 @@ window.sjamFirebase = (function () {
 
   }
 
-  
+  return {
 
-// PADAM CALL CARD DAN ODOMETER SECARA BERPASANGAN
-async function deletePair(id) {
+    isReady: isReady,
+    save: save,
+    savePair: savePair,
+    remove: remove,
+    subscribe: subscribe,
+    migrate: migrate
 
-  // SEMAK FIREBASE
-  validateCollection('callcard_records');
-  validateCollection('odometer_records');
-
-  // SEMAK ID REKOD
-  if (!id) {
-    throw new Error('ID rekod tidak sah.');
-  }
-
-  // BINA SATU BATCH
-  const batch = writeBatch(db);
-
-  // PADAM CALL CARD
-  batch.delete(
-    doc(db, 'callcard_records', id)
-  );
-
-  // PADAM ODOMETER
-  batch.delete(
-    doc(db, 'odometer_records', id)
-  );
-
-  // LAKSANAKAN KEDUA-DUA PADAMAN
-  await batch.commit();
-
-  return true;
-
-}
-
-
-// PADAM CALL CARD DAN ODOMETER SEKALI GUS
-async function deletePair(id) {
-
-  validateCollection('callcard_records');
-  validateCollection('odometer_records');
-
-  if (!id) {
-    throw new Error('ID rekod tidak sah.');
-  }
-
-  const batch = writeBatch(db);
-
-  batch.delete(
-    doc(db, 'callcard_records', id)
-  );
-
-  batch.delete(
-    doc(db, 'odometer_records', id)
-  );
-
-  await batch.commit();
-
-  return true;
-}
-
-
-// SENARAI FUNGSI FIREBASE
-
-
-async function deletePair(id) {
-
-  validateCollection('callcard_records');
-  validateCollection('odometer_records');
-
-  if (!id) {
-    throw new Error('ID rekod tidak sah.');
-  }
-
-  const batch = writeBatch(db);
-
-  batch.delete(
-    doc(db, 'callcard_records', id)
-  );
-
-  batch.delete(
-    doc(db, 'odometer_records', id)
-  );
-
-  await batch.commit();
-
-  return true;
-}
-
-return {
-
-  isReady: isReady,
-  save: save,
-  savePair: savePair,
-  deletePair: deletePair,
-  remove: remove,
-  subscribe: subscribe,
-  migrate: migrate
-
-};
+  };
 
 })();
 
@@ -3804,6 +3721,8 @@ const asthmaBayCount = countZone('ASTHMA BAY');
 
 const orthoBayCount = countZone('ORTHO BAY');
 
+const labourRoomPACCount = countZone('LABOUR ROOM / PAC');
+
 
   // ==========================================
   // 5. PAPARKAN STATISTIK
@@ -3827,6 +3746,9 @@ document.getElementById('statAsthmaBay').textContent =
 document.getElementById('statOrthoBay').textContent =
   orthoBayCount;
 
+document.getElementById('statLabourRoomPAC').textContent =
+  labourRoomPACCount;
+
   // Jumlah empat kategori
   const totalZone =
   redCount +
@@ -3834,7 +3756,8 @@ document.getElementById('statOrthoBay').textContent =
   greenCount +
   standdownCount +
   asthmaBayCount +
-  orthoBayCount;
+  orthoBayCount +
+  labourRoomPACCount;
 
   document.getElementById('statZoneTotal').textContent =
     totalZone;
@@ -3916,12 +3839,15 @@ function updateZoneAnalytics() {
     name: 'ASTHMA BAY',
     color: '#8B5CF6'
   },
-  {
+   {
     name: 'ORTHO BAY',
     color: '#0F9D8A'
+  },
+  {
+    name: 'LABOUR ROOM / PAC',
+    color: '#C05A83'
   }
 ];
-
 
   // ==========================================
   // FUNGSI KIRAAN MENGIKUT BULAN
@@ -4280,8 +4206,9 @@ window.printMonthlyZoneReport = function () {
   { name: 'YELLOW ZONE', color: '#D9A02F' },
   { name: 'GREEN ZONE', color: '#4D9B70' },
   { name: 'STANDDOWN', color: '#64748B' },
-  { name: 'ASTHMA BAY', color: '#8B5CF6' },
-  { name: 'ORTHO BAY', color: '#0F9D8A' }
+   { name: 'ASTHMA BAY', color: '#8B5CF6' },
+  { name: 'ORTHO BAY', color: '#0F9D8A' },
+  { name: 'LABOUR ROOM / PAC', color: '#C05A83' }
 ];
 
   // Ambil rekod bulan dipilih
@@ -4468,7 +4395,7 @@ window.printMonthlyZoneReport = function () {
       </h3>
 
       <p>
-        Jumlah keseluruhan rekod bagi enam kategori zon
+        Jumlah keseluruhan rekod bagi tujuh kategori zon
         untuk bulan ${monthLabel} ialah
         <strong>${total} kes</strong>.
       </p>
@@ -4539,8 +4466,9 @@ window.printAnnualZoneReport = function () {
   { name: 'YELLOW ZONE', color: '#D9A02F' },
   { name: 'GREEN ZONE', color: '#4D9B70' },
   { name: 'STANDDOWN', color: '#64748B' },
-  { name: 'ASTHMA BAY', color: '#8B5CF6' },
-  { name: 'ORTHO BAY', color: '#0F9D8A' }
+   { name: 'ASTHMA BAY', color: '#8B5CF6' },
+  { name: 'ORTHO BAY', color: '#0F9D8A' },
+  { name: 'LABOUR ROOM / PAC', color: '#C05A83' }
 ];
 
   const monthNames = [
@@ -4646,14 +4574,17 @@ window.printAnnualZoneReport = function () {
         ${month.counts[4]}
       </td>
 
-      <td style="text-align:center;">
+           <td style="text-align:center;">
         ${month.counts[5]}
+      </td>
+
+      <td style="text-align:center;">
+        ${month.counts[6]}
       </td>
 
       <td style="text-align:center;font-weight:bold;">
         ${month.total}
       </td>
-
     </tr>
   `;
 
@@ -4689,14 +4620,17 @@ window.printAnnualZoneReport = function () {
       ${annualTotals[4].count}
     </td>
 
-    <td style="text-align:center;">
+       <td style="text-align:center;">
       ${annualTotals[5].count}
+    </td>
+
+    <td style="text-align:center;">
+      ${annualTotals[6].count}
     </td>
 
     <td style="text-align:center;">
       ${grandTotal}
     </td>
-
   </tr>
 `;
 
@@ -4926,9 +4860,12 @@ window.printAnnualZoneReport = function () {
 </th>
 
 <th style="padding:6px;border:1px solid #CBD5E1;">
-  JUMLAH
+  LABOUR ROOM / PAC
 </th>
 
+<th style="padding:6px;border:1px solid #CBD5E1;">
+  JUMLAH
+</th>
           </tr>
 
         </thead>
@@ -4956,7 +4893,7 @@ window.printAnnualZoneReport = function () {
       </h3>
 
       <p>
-        Jumlah keseluruhan rekod bagi enam kategori zon
+        Jumlah keseluruhan rekod bagi tujuh kategori zon
         sepanjang tahun ${selectedYear} ialah
         <strong>${grandTotal} kes</strong>.
       </p>
@@ -5318,25 +5255,18 @@ if (document.readyState === 'loading') {
 
           function (list) {
 
-            
-sjamCallCards = list.sort((a, b) =>
-  (b.updatedAt || '').localeCompare(a.updatedAt || '')
-);
+            sjamCallCards = list.sort((a, b) =>
+              (b.updatedAt || '').localeCompare(a.updatedAt || '')
+            );
 
-sjamCallCardCloudReady = true;
+            sjamCallCardCloudReady = true;
 
-// Kemas kini sejarah Call Card
-window.sjamRenderCallCards();
+            window.sjamRenderCallCards();
 
-// Kemas kini sejarah gabungan secara automatik
-if (typeof window.sjamRenderCombinedRecords === 'function') {
-  window.sjamRenderCombinedRecords();
-}
-
-console.log(
-  'CALL CARD CLOUD SYNC SUCCESS:',
-  sjamCallCards.length
-);
+            console.log(
+              'CALL CARD CLOUD SYNC SUCCESS:',
+              sjamCallCards.length
+            );
 
           },
 
@@ -5642,15 +5572,13 @@ window.sjamEditCallCard = function (id) {
 
   window.sjamCalculateOdometer();
 
-  
-const combinedPanel = document.getElementById(
-  'sjamCombinedRecordsPanel'
-);
+  document.getElementById(
+    'sjamCallCardRecordsPanel'
+  ).classList.add('sjam-extra-hidden');
 
-if (combinedPanel) {
-  combinedPanel.classList.add('sjam-extra-hidden');
-}
-
+  document.getElementById(
+    'sjamOdometerRecordsPanel'
+  ).classList.add('sjam-extra-hidden');
 
   document.getElementById('sjamCallCardNo')
     .scrollIntoView({
@@ -5668,7 +5596,6 @@ if (combinedPanel) {
    2.9 DELETE CALL CARD DARI FIREBASE
    ========================================================== */
 
-
 window.sjamDeleteCallCard = async function (id) {
 
   const record = sjamCallCards.find(
@@ -5678,29 +5605,32 @@ window.sjamDeleteCallCard = async function (id) {
   if (!record) return;
 
   if (!confirm(
-    'Padam Call Card dan Odometer ini?'
+    'Adakah anda pasti mahu memadam Call Card ' +
+    record.callCardNo + '?'
   )) return;
 
   try {
 
-    await window.sjamFirebase.deletePair(id);
-
-    sjamNotify(
-      'Call Card dan Odometer berjaya dipadam.'
+    await window.sjamFirebase.remove(
+      'callcard_records',
+      id
     );
+
+    sjamNotify('Call Card anda berjaya dipadam dari sistem.');
 
   } catch (error) {
 
-    console.error('DELETE ERROR:', error);
+    console.error('CALL CARD DELETE ERROR:', error);
 
     sjamNotify(
-      'Gagal memadam: ' +
+      'Gagal memadam Call Card: ' +
       (error.code || error.message)
     );
 
   }
 
 };
+
 
 /* ==========================================================
    2.10 TAMAT MODUL CALL CARD FIREBASE
@@ -5897,12 +5827,6 @@ async function sjamMigrateOdometers() {
    8B. ODOMETER - FIREBASE REALTIME SYNC
    ========================================================== */
 
-
-/* ==========================================================
-   8B. ODOMETER - FIREBASE REALTIME SYNC
-   PEMBETULAN REALTIME FIREBASE
-   ========================================================== */
-
 async function sjamStartOdometerCloud() {
 
   if (
@@ -5910,13 +5834,7 @@ async function sjamStartOdometerCloud() {
     !window.sjamFirebase.isReady()
   ) {
 
-    console.error(
-      'Firebase belum tersedia untuk Odometer.'
-    );
-
-    sjamNotify(
-      'Firebase belum bersedia untuk Odometer.'
-    );
+    console.error('Firebase belum tersedia untuk Odometer.');
 
     return;
 
@@ -5924,19 +5842,13 @@ async function sjamStartOdometerCloud() {
 
   try {
 
-    // 1. MIGRASI REKOD LAMA
     await sjamMigrateOdometers();
 
-    // 2. HENTIKAN LISTENER LAMA JIKA ADA
     if (sjamOdometerUnsubscribe) {
-
       sjamOdometerUnsubscribe();
-
       sjamOdometerUnsubscribe = null;
-
     }
 
-    // 3. MULAKAN FIREBASE REALTIME LISTENER
     sjamOdometerUnsubscribe =
       window.sjamFirebase.subscribe(
 
@@ -5944,21 +5856,13 @@ async function sjamStartOdometerCloud() {
 
         function (list) {
 
-          // TERIMA DATA TERKINI DARIPADA FIREBASE
           sjamOdometers = list.sort((a, b) =>
-            (b.updatedAt || '').localeCompare(
-              a.updatedAt || ''
-            )
+            (b.updatedAt || '').localeCompare(a.updatedAt || '')
           );
 
-          // TANDA ODOMETER SUDAH BERSEDIA
           sjamOdometerCloudReady = true;
 
-          // KEMAS KINI PAPARAN ODOMETER
-          window.sjamRenderOdometers();
-
-          // KEMAS KINI SEJARAH GABUNGAN
-          window.sjamRenderCombinedRecords();
+          sjamRenderOdometers();
 
           console.log(
             'ODOMETER CLOUD SYNC SUCCESS:',
@@ -5969,12 +5873,7 @@ async function sjamStartOdometerCloud() {
 
         function (error) {
 
-          sjamOdometerCloudReady = false;
-
-          console.error(
-            'ODOMETER REALTIME ERROR:',
-            error
-          );
+          console.error('ODOMETER SYNC ERROR:', error);
 
           sjamNotify(
             'Gagal membaca Odometer: ' +
@@ -5987,19 +5886,7 @@ async function sjamStartOdometerCloud() {
 
   } catch (error) {
 
-    sjamOdometerCloudReady = false;
-
-    console.error(
-      'ODOMETER CLOUD START ERROR:',
-      error
-    );
-
-    sjamNotify(
-      'Gagal memulakan Odometer: ' +
-      (error.code || error.message)
-    );
-
-    throw error;
+    console.error('ODOMETER CLOUD START ERROR:', error);
 
   }
 
@@ -6365,456 +6252,6 @@ window.sjamRenderOdometers = function () {
 
 };
 
-
-/* ==========================================================
-   SEJARAH GABUNGAN CALL CARD & ODOMETER
-   ========================================================== */
-
-// BUKA / TUTUP PANEL SEJARAH
-window.sjamToggleCombinedRecords = function () {
-
-  const panel = document.getElementById(
-    'sjamCombinedRecordsPanel'
-  );
-
-  if (!panel) return;
-
-  panel.classList.toggle('sjam-extra-hidden');
-
-  if (!panel.classList.contains('sjam-extra-hidden')) {
-    window.sjamRenderCombinedRecords();
-  }
-
-};
-
-
-// PAPAR SEMUA REKOD DALAM SATU SENARAI
-
-window.sjamRenderCombinedRecords = function () {
-
-  const container = document.getElementById(
-    'sjamCombinedRecords'
-  );
-
-  if (!container) return;
-
-  const search = (
-    document.getElementById('sjamCombinedSearch')?.value || ''
-  ).toLowerCase().trim();
-
-  // Pastikan kedua-dua Firebase sudah selesai dibaca
-  
-if (!sjamCallCardCloudReady || !sjamOdometerCloudReady) {
-
-  container.innerHTML = `
-    <div class="sjam-extra-empty">
-
-      STATUS SAMBUNGAN FIREBASE
-
-      <br><br>
-
-      CALL CARD:
-      ${sjamCallCardCloudReady ? 'BERJAYA' : 'BELUM BERSEDIA'}
-
-      <br>
-
-      ODOMETER:
-      ${sjamOdometerCloudReady ? 'BERJAYA' : 'BELUM BERSEDIA'}
-
-      <br><br>
-
-      Sila semak sambungan Firebase.
-
-    </div>
-  `;
-
-  return;
-}
-
-  // Gabungkan rekod berdasarkan ID yang sama
-  const allIds = [
-    ...new Set([
-      ...sjamCallCards.map(record => record.id),
-      ...sjamOdometers.map(record => record.id)
-    ])
-  ];
-
-  const combined = allIds.map(id => {
-
-    const call = sjamCallCards.find(
-      record => record.id === id
-    );
-
-    const odo = sjamOdometers.find(
-      record => record.id === id
-    );
-
-    return {
-      id,
-      call,
-      odo,
-      updatedAt:
-        call?.updatedAt ||
-        odo?.updatedAt ||
-        ''
-    };
-
-  }).sort((a, b) =>
-    b.updatedAt.localeCompare(a.updatedAt)
-  );
-
-  // Fungsi carian
-  const filtered = combined.filter(item => {
-
-    const call = item.call || {};
-    const odo = item.odo || {};
-
-    const text = [
-      call.callCardNo,
-      call.location,
-      call.year,
-      call.month,
-      call.day,
-      call.bil,
-      call.vehicle,
-      call.team,
-      odo.callDate,
-      odo.start,
-      odo.sceneReading,
-      odo.destination,
-      odo.restart
-    ].join(' ').toLowerCase();
-
-    return text.includes(search);
-
-  });
-
-  if (!filtered.length) {
-
-    container.innerHTML = `
-      <div class="sjam-extra-empty">
-        Tiada rekod ditemui.
-      </div>
-    `;
-
-    return;
-  }
-
-  // Fungsi paparan nilai KM
-  function showKM(value) {
-
-    if (
-      value === undefined ||
-      value === null ||
-      value === ''
-    ) {
-      return '-';
-    }
-
-    const number = Number(value);
-
-    if (!Number.isFinite(number)) {
-      return '-';
-    }
-
-    return sjamFormatKM(number) + ' KM';
-  }
-
-  // Paparkan semua rekod
-  container.innerHTML = filtered.map(item => {
-
-    const call = item.call || {};
-    const odo = item.odo || {};
-
-    const hasCall = !!item.call;
-    const hasOdo = !!item.odo;
-
-    // Status pasangan rekod
-    let status = '';
-
-    if (hasCall && hasOdo) {
-      status = 'LENGKAP';
-    } else {
-      status = 'TIDAK LENGKAP';
-    }
-
-    // Tarikh: utamakan Call Card, kemudian Odometer
-    let date = '-';
-
-    if (odo.callDate) {
-
-      date = odo.callDate;
-
-    } else if (call.year && call.month && call.day) {
-
-      date =
-        String(call.day).padStart(2, '0') + '/' +
-        String(call.month).padStart(2, '0') + '/' +
-        call.year;
-
-    }
-
-    const callNo = sjamEscape(
-      call.callCardNo || odo.callCardNo || '-'
-    );
-
-    const vehicle = sjamEscape(
-      call.vehicle || odo.vehicle || '-'
-    );
-
-    const statusColor = hasCall && hasOdo
-      ? '#E4EFE9'
-      : '#FDF6E7';
-
-    const statusTextColor = hasCall && hasOdo
-      ? '#436B58'
-      : '#98640B';
-
-    return `
-
-      <div class="sjam-extra-record">
-
-        <div class="sjam-extra-record-title">
-          CALL CARD NO: ${callNo}
-        </div>
-
-        <div style="
-          display:inline-block;
-          background:${statusColor};
-          color:${statusTextColor};
-          padding:4px 10px;
-          border-radius:20px;
-          font-size:0.75rem;
-          font-weight:800;
-          margin-bottom:10px;
-        ">
-          ${status}
-        </div>
-
-        <div class="sjam-extra-record-info">
-
-          TARIKH: ${sjamEscape(date)}<br>
-
-          KOD LOKASI:
-          ${sjamEscape(call.location || '-')}<br>
-
-          BIL:
-          ${sjamEscape(call.bil || '-')}<br>
-
-          AMBULANS:
-          ${vehicle}<br>
-
-          TEAM TYPE:
-          ${sjamEscape(call.team || '-')}<br>
-
-          <hr style="margin:10px 0;">
-
-          DISTANCE TO SCENE:
-          ${showKM(odo.distanceScene)}<br>
-
-          DISTANCE TO HOSPITAL:
-          ${showKM(odo.distanceHospital)}<br>
-
-          CYCLE DISTANCE:
-          <strong>${showKM(odo.cycleDistance)}</strong>
-
-        </div>
-
-        
-<div class="sjam-extra-actions">
-
-  <button type="button"
-    class="btn btn-secondary btn-sm"
-    onclick="sjamViewCombinedRecord('${sjamEscape(item.id)}')">
-    VIEW
-  </button>
-
-  <button type="button"
-    class="btn btn-primary btn-sm"
-    onclick="sjamEditCombinedRecord('${sjamEscape(item.id)}')">
-    EDIT
-  </button>
-
-  <button type="button"
-    class="btn btn-danger btn-sm"
-    onclick="sjamDeleteCombinedRecord('${sjamEscape(item.id)}')">
-    PADAM
-  </button>
-
-</div>
-
-      </div>
-
-    `;
-
-  }).join('');
-
-};
-
-
-// PAPARAN PENUH REKOD GABUNGAN
-window.sjamViewCombinedRecord = function (id) {
-
-  const call = sjamCallCards.find(
-    item => item.id === id
-  );
-
-  const odo = sjamOdometers.find(
-    item => item.id === id
-  );
-
-  if (!call && !odo) return;
-
-  const details = [
-
-    'SJAM AMBULANS HOTSPOT 999',
-    'SEJARAH GABUNGAN CALL CARD & ODOMETER',
-    '------------------------------------',
-
-    'CALL CARD NO: ' +
-      (call?.callCardNo || odo?.callCardNo || '-'),
-
-    'KOD LOKASI: ' +
-      (call?.location || '-'),
-
-    'TARIKH: ' +
-      (odo?.callDate || '-'),
-
-    'NO. AMBULANS: ' +
-      (call?.vehicle || odo?.vehicle || '-'),
-
-    'TEAM TYPE: ' +
-      (call?.team || '-'),
-
-    '------------------------------------',
-
-    'ODOMETER',
-
-    'A. START: ' + (odo?.start ?? '-') + ' KM',
-
-    'B. SCENE: ' + (odo?.sceneReading ?? '-') + ' KM',
-
-    'C. DESTINATION: ' + (odo?.destination ?? '-') + ' KM',
-
-    'D. RESTART: ' + (odo?.restart ?? '-') + ' KM',
-
-    '------------------------------------',
-
-    'DISTANCE TO SCENE: ' +
-      (odo?.distanceScene ?? '-') + ' KM',
-
-    'DISTANCE TO HOSPITAL: ' +
-      (odo?.distanceHospital ?? '-') + ' KM',
-
-    'CYCLE DISTANCE: ' +
-      (odo?.cycleDistance ?? '-') + ' KM',
-
-    'KATEGORI: ' +
-      (odo?.category || '-')
-
-  ].join('\n');
-
-  window.alert(details);
-
-};
-
-
-// EDIT CALL CARD DAN ODOMETER SERENTAK
-window.sjamEditCombinedRecord = function (id) {
-
-  const call = sjamCallCards.find(
-    item => item.id === id
-  );
-
-  const odo = sjamOdometers.find(
-    item => item.id === id
-  );
-
-  if (call) {
-
-    window.sjamEditCallCard(id);
-
-  } else if (odo) {
-
-    window.sjamEditOdometer(id);
-
-  } else {
-
-    sjamNotify('Rekod tidak dijumpai.');
-    return;
-
-  }
-
-  document.getElementById(
-    'sjamCombinedRecordsPanel'
-  ).classList.add('sjam-extra-hidden');
-
-};
-
-
-/* ==========================================================
-   PADAM GABUNGAN CALL CARD & ODOMETER
-   ========================================================== */
-
-window.sjamDeleteCombinedRecord = async function (id) {
-
-  const call = sjamCallCards.find(
-    item => item.id === id
-  );
-
-  const odo = sjamOdometers.find(
-    item => item.id === id
-  );
-
-  if (!call && !odo) {
-    sjamNotify('Rekod tidak dijumpai.');
-    return;
-  }
-
-  const callNo =
-    call?.callCardNo ||
-    odo?.callCardNo ||
-    '-';
-
-  const confirmed = confirm(
-    'ANDA PASTI MAHU PADAM REKOD INI?\n\n' +
-    'CALL CARD NO: ' + callNo +
-    '\n\n' +
-    'Kedua-dua rekod Call Card dan Odometer akan dipadam.'
-  );
-
-  if (!confirmed) return;
-
-  try {
-
-    await window.sjamFirebase.deletePair(id);
-
-    sjamNotify(
-      'Call Card dan Odometer berjaya dipadam.'
-    );
-
-    console.log(
-      'COMBINED RECORD DELETE SUCCESS:',
-      id
-    );
-
-  } catch (error) {
-
-    console.error(
-      'COMBINED DELETE ERROR:',
-      error
-    );
-
-    sjamNotify(
-      'Gagal memadam rekod: ' +
-      (error.code || error.message)
-    );
-
-  }
-
-};
-
-
   /* ==========================================================
      12. ODOMETER - VIEW DETAIL
      ========================================================== */
@@ -6925,14 +6362,13 @@ window.sjamEditOdometer = function (id) {
 
   window.sjamCalculateOdometer();
 
-  
-const combinedPanel = document.getElementById(
-  'sjamCombinedRecordsPanel'
-);
+  document.getElementById(
+    'sjamCallCardRecordsPanel'
+  ).classList.add('sjam-extra-hidden');
 
-if (combinedPanel) {
-  combinedPanel.classList.add('sjam-extra-hidden');
-}
+  document.getElementById(
+    'sjamOdometerRecordsPanel'
+  ).classList.add('sjam-extra-hidden');
 
   document.getElementById('sjamOdoA')
     .scrollIntoView({
@@ -7155,45 +6591,6 @@ if ("serviceWorker" in navigator) {
   }, true);
 
   console.log('SJAM AUTO UPPERCASE AKTIF');
-
-})();
-</script>
-
-<!-- =========================================
-     SJAM AUTO-FILL CALL CARD NUMBER
-     CALL CARD MODULE -> AMBULANCE CASE FORM
-     ========================================= -->
-
-<script>
-(function () {
-  'use strict';
-
-  const source = document.getElementById(
-    'sjamCallCardNo'
-  );
-
-  const target = document.getElementById(
-    'callCardNo'
-  );
-
-  if (!source || !target) {
-    console.error('SJAM AUTO-FILL: Input tidak dijumpai.');
-    return;
-  }
-
-  // SALIN CALL CARD NO SECARA AUTOMATIK
-  source.addEventListener('input', function () {
-
-    target.value = source.value;
-
-    // Maklumkan sistem jika ada fungsi lain mendengar perubahan
-    target.dispatchEvent(
-      new Event('input', { bubbles: true })
-    );
-
-  });
-
-  console.log('SJAM AUTO-FILL CALL CARD AKTIF.');
 
 })();
 </script>
