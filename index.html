@@ -1489,9 +1489,15 @@ ASTHMA BAY, ORTHO BAY dan LABOUR ROOM / PAC.
 
 <div class="sjam-extra-field">
           <label for="sjamCallCardNo">CALL CARD NO.</label>
-          <input type="text" id="sjamCallCardNo"
-            placeholder="Masukkan Call Card No.">
-        </div>
+          <input
+  type="text"
+  id="sjamCallCardNo"
+  placeholder="Masukkan Call Card No."
+  oninput="sjamSetActiveCallCardNo(this.value)"
+  onchange="sjamSetActiveCallCardNo(this.value)"
+>   
+
+     </div>
 
 <div class="sjam-extra-field">
           <label for="sjamCallVehicle">NO. KENDERAAN AMBULANS</label>
@@ -2920,7 +2926,12 @@ function populateMonthFilter() {
         const crewContainer = document.getElementById('crewContainer');
         crewContainer.innerHTML = '';
         addCrewInput('');
-        setDefaultDate();
+setDefaultDate();
+
+// AUTO ISI CALL CARD NO KE BORANG AMBULANS
+if (window.sjamSyncCallCardNoToAmbulance) {
+    window.sjamSyncCallCardNoToAmbulance();
+}
       };
 
       /* ----------------------------------------------------------------------
@@ -5151,7 +5162,13 @@ if (document.readyState === 'loading') {
      3. RESET CALL CARD
      ========================================================== */
 
-  window.sjamResetCallCard = function () {
+  window.sjamResetCallCard = function (preserveActiveCallCard = false) {
+
+    const previousActive = String(
+      window.sjamActiveCallCardNo ||
+      document.getElementById('sjamCallCardNo').value ||
+      ''
+    ).trim();
 
     document.getElementById('sjamCallEditId').value = '';
 
@@ -5178,7 +5195,25 @@ if (document.readyState === 'loading') {
       'input[name="sjamCallTeamType"]'
     ).forEach(input => input.checked = false);
 
-  };
+    // Kekalkan nombor aktif selepas SIMPAN SEMUA REKOD
+    if (!preserveActiveCallCard) {
+
+      window.sjamActiveCallCardNo = '';
+
+      const ambulanceInput =
+        document.getElementById('callCardNo');
+
+      if (
+        ambulanceInput &&
+        previousActive &&
+        ambulanceInput.value.trim() === previousActive
+      ) {
+        ambulanceInput.value = '';
+      }
+
+    }
+
+};
 
 
   /* ==========================================================
@@ -5534,6 +5569,10 @@ window.sjamEditCallCard = function (id) {
 
   document.getElementById('sjamCallCardNo').value =
     record.callCardNo || '';
+
+window.sjamSetActiveCallCardNo(
+    record.callCardNo || ''
+);
 
   document.getElementById('sjamCallVehicle').value =
     record.vehicle || '';
@@ -6099,7 +6138,7 @@ window.sjamSaveAllRecords = async function () {
     // 7. RESET KEDUA-DUA BORANG
     // ========================================
 
-    window.sjamResetCallCard();
+    window.sjamResetCallCard(true);
 
     window.sjamResetOdometer();
 
@@ -6360,6 +6399,10 @@ window.sjamEditOdometer = function (id) {
 
   }
 
+window.sjamSetActiveCallCardNo(
+    document.getElementById('sjamCallCardNo').value
+);
+
   window.sjamCalculateOdometer();
 
   document.getElementById(
@@ -6537,7 +6580,6 @@ if ("serviceWorker" in navigator) {
 }
 
 </script>
-</script>
 
 <!-- =========================================
      SJAM AUTO UPPERCASE
@@ -6595,6 +6637,78 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 
+
+<!-- ============================================
+     SJAM AUTO SYNC CALL CARD NO
+     DIRECT INPUT SYNC
+     ============================================ -->
+
+<script>
+(function () {
+
+  'use strict';
+
+  const source = document.getElementById('sjamCallCardNo');
+  const target = document.getElementById('callCardNo');
+
+  if (!source || !target) {
+    console.error('SJAM SYNC ERROR: Input tidak dijumpai.');
+    return;
+  }
+
+  window.sjamActiveCallCardNo = '';
+
+  // FUNGSI UTAMA: SIMPAN DAN ISI NOMBOR
+  window.sjamSetActiveCallCardNo = function (value) {
+
+    const number = String(value || '').trim();
+
+    window.sjamActiveCallCardNo = number;
+
+    target.value = number;
+
+    console.log('SJAM CALL CARD SYNC:', number);
+
+  };
+
+  // FUNGSI AUTO ISI SEMULA BORANG
+  window.sjamSyncCallCardNoToAmbulance = function () {
+
+    const number = String(
+      window.sjamActiveCallCardNo ||
+      source.value ||
+      ''
+    ).trim();
+
+    if (number) {
+      target.value = number;
+      console.log('SJAM AUTO FILL:', number);
+    }
+
+  };
+
+  // SINKRON SEMASA MENAIP
+  source.addEventListener('input', function () {
+    window.sjamSetActiveCallCardNo(source.value);
+  });
+
+  // SINKRON SEMASA INPUT BERUBAH
+  source.addEventListener('change', function () {
+    window.sjamSetActiveCallCardNo(source.value);
+  });
+
+  // SINKRON APABILA BORANG DIBUKA
+  window.addEventListener('pageshow', function () {
+    window.sjamSyncCallCardNoToAmbulance();
+  });
+
+  console.log('SJAM DIRECT AUTO SYNC READY');
+
+})();
+</script>
+
+
 </body>
 </html>
+
 
