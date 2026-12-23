@@ -3358,14 +3358,22 @@ window.shareToWhatsApp = function (id) {
         return `*${hospital[1]} -* ${hospital[2]}`;
       }
 
-      // BOLD label sebelum tanda :
-      // Contoh: TARIKH, BP, GCS, Pulse
-      const colon = line.match(/^([^:]+:)\s*(.*)$/);
+      // KHAS: CALL CARD NO SENTIASA HURUF BESAR
+const callCard = trimmed.match(
+  /^CALL CARD NO:\s*(.*)$/i
+);
 
-      if (colon) {
-        return `*${colon[1]}* ${colon[2]}`;
-      }
+if (callCard) {
+  return `*CALL CARD NO:* ${callCard[1].toUpperCase()}`;
+}
 
+// BOLD label sebelum tanda :
+// Contoh: TARIKH, BP, GCS, Pulse
+const colon = line.match(/^([^:]+:)\s*(.*)$/);
+
+if (colon) {
+  return `*${colon[1]}* ${colon[2]}`;
+}
       // Kekalkan baris lain
       return line;
 
