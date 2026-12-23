@@ -1074,6 +1074,146 @@ white-space: normal !important;
   width: 100%;
 }
 
+/* =====================================================
+   SJAM CUSTOM TIME PICKER
+   JAM DAN MINIT SAHAJA
+   ===================================================== */
+
+.sjam-time-input {
+  cursor: pointer !important;
+  font-weight: 600 !important;
+  letter-spacing: 1px;
+  background-color: #F8FAFC !important;
+}
+
+.sjam-time-input::placeholder {
+  color: #94A3B8;
+  opacity: 1;
+}
+
+/* POPUP BACKGROUND */
+
+.sjam-time-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(15, 23, 42, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.sjam-time-overlay.active {
+  display: flex;
+}
+
+/* POPUP CARD */
+
+.sjam-time-dialog {
+  width: 100%;
+  max-width: 380px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+  animation: sjamTimeAppear 0.2s ease;
+}
+
+@keyframes sjamTimeAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sjam-time-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #355C75;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* TWO COLUMN GRID */
+
+.sjam-time-picker-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.sjam-time-column {
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+}
+
+.sjam-time-column label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #64748B;
+  margin-bottom: 12px;
+}
+
+.sjam-time-column select {
+  width: 100%;
+  height: 65px;
+  border: 1px solid #BBD6E8;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #355C75;
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 8px;
+}
+
+/* POPUP BUTTONS */
+
+.sjam-time-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.sjam-time-actions button {
+  flex: 1;
+  min-height: 46px;
+  border: none;
+  border-radius: 9px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sjam-time-clear {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.sjam-time-cancel {
+  background: #F8E8E8;
+  color: #B85454;
+}
+
+.sjam-time-set {
+  background: #5C8D76;
+  color: #FFFFFF;
+}
+
+.sjam-time-actions button:active {
+  transform: scale(0.97);
+}
+
 </style>
 </head>
 <body>
@@ -1859,35 +1999,79 @@ Call Card dan Odometer akan disimpan
             <h2 class="card-title">TIMER RESPONSE CASE</h2>
           </div>
           <div class="timer-grid">
-            <div class="timer-item form-group">
-              <label for="timeActivation">Activation:</label>
-              <input type="time" id="timeActivation" step="1">
-            </div>
-            <div class="timer-item form-group">
-              <label for="timeRolling">Rolling</label>
-              <input type="time" id="timeRolling" step="1">
-            </div>
-            <div class="timer-item form-group">
-              <label for="timeAtScene">At Scene</label>
-              <input type="time" id="timeAtScene" step="1">
-            </div>
-            <div class="timer-item form-group">
-              <label for="timeTransporting">Transporting</label>
-              <input type="time" id="timeTransporting" step="1">
-            </div>
-            <div class="timer-item form-group">
-              <label for="timeAtHospital">At Hospital:</label>
-              <input type="time" id="timeAtHospital" step="1">
-            </div>
-            <div class="timer-item form-group">
-              <label for="timeClearCase">Clear Case</label>
-              <input type="time" id="timeClearCase" step="1">
-            </div>
-            <div class="timer-item form-group">
-              <label for="timeReadyToMecc">Ready To Mecc</label>
-              <input type="time" id="timeReadyToMecc" step="1">
-            </div>
-          </div>
+
+  <div class="timer-item form-group">
+    <label for="timeActivation">Activation:</label>
+    <input type="text"
+      id="timeActivation"
+      class="sjam-time-input"
+      placeholder="HH:MM"
+      readonly
+      inputmode="none">
+  </div>
+
+  <div class="timer-item form-group">
+    <label for="timeRolling">Rolling</label>
+    <input type="text"
+      id="timeRolling"
+      class="sjam-time-input"
+      placeholder="HH:MM"
+      readonly
+      inputmode="none">
+  </div>
+
+  <div class="timer-item form-group">
+    <label for="timeAtScene">At Scene</label>
+    <input type="text"
+      id="timeAtScene"
+      class="sjam-time-input"
+      placeholder="HH:MM"
+      readonly
+      inputmode="none">
+  </div>
+
+  <div class="timer-item form-group">
+    <label for="timeTransporting">Transporting</label>
+    <input type="text"
+      id="timeTransporting"
+      class="sjam-time-input"
+      placeholder="HH:MM"
+      readonly
+      inputmode="none">
+  </div>
+
+  <div class="timer-item form-group">
+    <label for="timeAtHospital">At Hospital:</label>
+    <input type="text"
+      id="timeAtHospital"
+      class="sjam-time-input"
+      placeholder="HH:MM"
+      readonly
+      inputmode="none">
+  </div>
+
+  <div class="timer-item form-group">
+    <label for="timeClearCase">Clear Case</label>
+    <input type="text"
+      id="timeClearCase"
+      class="sjam-time-input"
+      placeholder="HH:MM"
+      readonly
+      inputmode="none">
+  </div>
+
+  <div class="timer-item form-group">
+    <label for="timeReadyToMecc">Ready To Mecc</label>
+    <input type="text"
+      id="timeReadyToMecc"
+      class="sjam-time-input"
+      placeholder="HH:MM"
+      readonly
+      inputmode="none">
+  </div>
+
+</div>       
+   </div>
         </div>
 
 <!-- BAHAGIAN 3: AMBULANCE CREW NAME -->
@@ -2295,6 +2479,80 @@ Call Card dan Odometer akan disimpan
 
 <!-- Kawasan Khas untuk Cetakan -->
   <div id="printArea" style="display: none;"></div>
+
+<!-- ==========================================
+     SJAM CUSTOM TIME PICKER POPUP
+     JAM:MINIT SAHAJA
+     ========================================== -->
+
+<div id="sjamTimeOverlay" class="sjam-time-overlay">
+
+  <div class="sjam-time-dialog">
+
+    <div class="sjam-time-title">
+      PILIH MASA
+    </div>
+
+    <div class="sjam-time-picker-grid">
+
+      <!-- JAM -->
+
+      <div class="sjam-time-column">
+
+        <label for="sjamPickerHour">
+          JAM
+        </label>
+
+        <select id="sjamPickerHour">
+        </select>
+
+      </div>
+
+      <!-- MINIT -->
+
+      <div class="sjam-time-column">
+
+        <label for="sjamPickerMinute">
+          MINIT
+        </label>
+
+        <select id="sjamPickerMinute">
+        </select>
+
+      </div>
+
+    </div>
+
+    <!-- BUTANG -->
+
+    <div class="sjam-time-actions">
+
+      <button
+        type="button"
+        class="sjam-time-clear"
+        id="sjamTimeClear">
+        Kosongkan
+      </button>
+
+      <button
+        type="button"
+        class="sjam-time-cancel"
+        id="sjamTimeCancel">
+        Batal
+      </button>
+
+      <button
+        type="button"
+        class="sjam-time-set"
+        id="sjamTimeSet">
+        SET
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
 
 <!-- Toast Notification -->
   <div id="toastNotification" class="toast"></div>
@@ -3137,14 +3395,31 @@ try {
         document.getElementById('callCardNo').value = rec.callCardNo || '';
         document.getElementById('informFromMecc').value = rec.informFromMecc || '';
 
-        const t = rec.timer || {};
-        document.getElementById('timeActivation').value = t.activation || '';
-        document.getElementById('timeRolling').value = t.rolling || '';
-        document.getElementById('timeAtScene').value = t.atScene || '';
-        document.getElementById('timeTransporting').value = t.transporting || '';
-        document.getElementById('timeAtHospital').value = t.atHospital || '';
-        document.getElementById('timeClearCase').value = t.clearCase || '';
-        document.getElementById('timeReadyToMecc').value = t.readyToMecc || '';
+        // FORMAT SEMUA MASA KEPADA HH:MM
+// SOKONG REKOD LAMA YANG MEMPUNYAI SAAT
+
+const t = rec.timer || {};
+
+document.getElementById('timeActivation').value =
+  window.sjamFormatTimeHM(t.activation);
+
+document.getElementById('timeRolling').value =
+  window.sjamFormatTimeHM(t.rolling);
+
+document.getElementById('timeAtScene').value =
+  window.sjamFormatTimeHM(t.atScene);
+
+document.getElementById('timeTransporting').value =
+  window.sjamFormatTimeHM(t.transporting);
+
+document.getElementById('timeAtHospital').value =
+  window.sjamFormatTimeHM(t.atHospital);
+
+document.getElementById('timeClearCase').value =
+  window.sjamFormatTimeHM(t.clearCase);
+
+document.getElementById('timeReadyToMecc').value =
+  window.sjamFormatTimeHM(t.readyToMecc);
 
         const crewContainer = document.getElementById('crewContainer');
         crewContainer.innerHTML = '';
@@ -3219,6 +3494,13 @@ document.getElementById('peNeck').value = pe.neck || '';
         const pc = rec.patientCare || {};
         const pe = rec.physicalExam || {};
 
+// FORMAT MASA: JAM:MINIT SAHAJA
+function formatTimeHM(value) {
+  if (!value) return '';
+
+  return String(value).slice(0, 5);
+}
+
         const crewText = (Array.isArray(rec.crewNames) && rec.crewNames.length > 0)
           ? rec.crewNames.map((n, i) => `${i + 1}. ${n}`).join('\n')
           : '-';
@@ -3246,13 +3528,13 @@ const spo2RepeatText = pc.spo2Repeat || '';
           `INFORM FROM MECC/NG 999: ${rec.informFromMecc || ''}`,
           '',
           'TIMER RESPONSE CASE',
-          `Activation: ${t.activation || ''}`,
-          `Rolling: ${t.rolling || ''}`,
-          `At Scene: ${t.atScene || ''}`,
-          `Transporting: ${t.transporting || ''}`,
-          `At Hospital: ${t.atHospital || ''}`,
-          `Clear Case: ${t.clearCase || ''}`,
-          `Ready To Mecc: ${t.readyToMecc || ''}`,
+          `Activation: ${formatTimeHM(t.activation)}`,
+`Rolling: ${formatTimeHM(t.rolling)}`,
+`At Scene: ${formatTimeHM(t.atScene)}`,
+`Transporting: ${formatTimeHM(t.transporting)}`,
+`At Hospital: ${formatTimeHM(t.atHospital)}`,
+`Clear Case: ${formatTimeHM(t.clearCase)}`,
+`Ready To Mecc: ${formatTimeHM(t.readyToMecc)}`,
           '',
           'AMBULANCE CREW NAME:',
           crewText,
@@ -6714,7 +6996,262 @@ if ("serviceWorker" in navigator) {
 
 })();
 </script>
+<!-- ==========================================
+     SJAM CUSTOM TIME PICKER ENGINE
+     HH:MM ONLY
+     ========================================== -->
 
+<script>
+(function () {
+
+  'use strict';
+
+  const overlay =
+    document.getElementById('sjamTimeOverlay');
+
+  const hourSelect =
+    document.getElementById('sjamPickerHour');
+
+  const minuteSelect =
+    document.getElementById('sjamPickerMinute');
+
+  const setButton =
+    document.getElementById('sjamTimeSet');
+
+  const clearButton =
+    document.getElementById('sjamTimeClear');
+
+  const cancelButton =
+    document.getElementById('sjamTimeCancel');
+
+  let activeTimeInput = null;
+
+  // ========================================
+  // 1. FORMAT MASA HH:MM
+  // ========================================
+
+  window.sjamFormatTimeHM = function (value) {
+
+    if (!value) return '';
+
+    return String(value).trim().slice(0, 5);
+
+  };
+
+
+  // ========================================
+  // 2. BINA PILIHAN JAM 00-23
+  // ========================================
+
+  for (let i = 0; i <= 23; i++) {
+
+    const option = document.createElement('option');
+
+    option.value = String(i).padStart(2, '0');
+
+    option.textContent = String(i).padStart(2, '0');
+
+    hourSelect.appendChild(option);
+
+  }
+
+
+  // ========================================
+  // 3. BINA PILIHAN MINIT 00-59
+  // ========================================
+
+  for (let i = 0; i <= 59; i++) {
+
+    const option = document.createElement('option');
+
+    option.value = String(i).padStart(2, '0');
+
+    option.textContent = String(i).padStart(2, '0');
+
+    minuteSelect.appendChild(option);
+
+  }
+
+
+  // ========================================
+  // 4. BUKA POPUP MASA
+  // ========================================
+
+  function openTimePicker(input) {
+
+    activeTimeInput = input;
+
+    const currentValue =
+      window.sjamFormatTimeHM(input.value);
+
+    const match =
+      currentValue.match(/^(\d{2}):(\d{2})$/);
+
+    if (match) {
+
+      hourSelect.value = match[1];
+
+      minuteSelect.value = match[2];
+
+    } else {
+
+      // Masa lalai jika belum diisi
+      hourSelect.value = '00';
+
+      minuteSelect.value = '00';
+
+    }
+
+    overlay.classList.add('active');
+
+  }
+
+
+  // ========================================
+  // 5. TUTUP POPUP
+  // ========================================
+
+  function closeTimePicker() {
+
+    overlay.classList.remove('active');
+
+    activeTimeInput = null;
+
+  }
+
+
+  // ========================================
+  // 6. KLIK INPUT TIMER
+  // ========================================
+
+  document.querySelectorAll(
+    '.sjam-time-input'
+  ).forEach(input => {
+
+    input.addEventListener('click', function () {
+
+      openTimePicker(this);
+
+    });
+
+    input.addEventListener('keydown', function (event) {
+
+      if (
+        event.key === 'Enter' ||
+        event.key === ' '
+      ) {
+
+        event.preventDefault();
+
+        openTimePicker(this);
+
+      }
+
+    });
+
+  });
+
+
+  // ========================================
+  // 7. BUTANG SET
+  // ========================================
+
+  setButton.addEventListener('click', function () {
+
+    if (!activeTimeInput) return;
+
+    const hour = hourSelect.value;
+
+    const minute = minuteSelect.value;
+
+    activeTimeInput.value =
+      `${hour}:${minute}`;
+
+    activeTimeInput.dispatchEvent(
+      new Event('input', { bubbles: true })
+    );
+
+    activeTimeInput.dispatchEvent(
+      new Event('change', { bubbles: true })
+    );
+
+    closeTimePicker();
+
+  });
+
+
+  // ========================================
+  // 8. BUTANG KOSONGKAN
+  // ========================================
+
+  clearButton.addEventListener('click', function () {
+
+    if (!activeTimeInput) return;
+
+    activeTimeInput.value = '';
+
+    activeTimeInput.dispatchEvent(
+      new Event('input', { bubbles: true })
+    );
+
+    activeTimeInput.dispatchEvent(
+      new Event('change', { bubbles: true })
+    );
+
+    closeTimePicker();
+
+  });
+
+
+  // ========================================
+  // 9. BUTANG BATAL
+  // ========================================
+
+  cancelButton.addEventListener(
+    'click',
+    closeTimePicker
+  );
+
+
+  // ========================================
+  // 10. KLIK LUAR POPUP
+  // ========================================
+
+  overlay.addEventListener('click', function (event) {
+
+    if (event.target === overlay) {
+
+      closeTimePicker();
+
+    }
+
+  });
+
+
+  // ========================================
+  // 11. TUTUP DENGAN ESCAPE
+  // ========================================
+
+  document.addEventListener('keydown', function (event) {
+
+    if (
+      event.key === 'Escape' &&
+      overlay.classList.contains('active')
+    ) {
+
+      closeTimePicker();
+
+    }
+
+  });
+
+
+  console.log(
+    'SJAM CUSTOM TIME PICKER READY - HH:MM ONLY'
+  );
+
+})();
+</script>
 
 </body>
 </html>
